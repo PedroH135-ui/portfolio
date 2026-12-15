@@ -58,12 +58,8 @@ h3{font-size:clamp(21px,1.9vw,28px);font-weight:560;letter-spacing:-.045em;line-
 .scene-open .diagram,.scene-open .piece{will-change:transform}
 .scene-open .packed .piece>*{pointer-events:none}
 .solid{cursor:pointer;pointer-events:visiblePainted}
-.piece0{transform:translateY(var(--join,0%))}
-.piece1{transform:translateY(calc(var(--join,0%) * .5))}
 @property --layer-shift{syntax:"<length>";inherits:false;initial-value:0px}
-.scene-open .piece0,.scene-open .piece1{transform:translate3d(0,var(--layer-shift,0px),0)}
-.stack a:nth-of-type(1){top:calc(11.93% + var(--join,0%))}
-.stack a:nth-of-type(2){top:calc(41% + var(--join,0%) * .5)}
+.scene-open .piece1,.scene-open .piece2{transform:translate3d(0,var(--layer-shift,0px),0)}
 .piece.lit>circle{r:9px}
 .piece.lit>path{stroke:var(--accent);stroke-width:2px}
 .timeline{position:relative;padding-left:36px}
@@ -190,62 +186,42 @@ button:disabled{opacity:.55;cursor:default}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .route i{display:none}
     }
-/* The sticky tracks add scroll distance only when the scene fits in the viewport. */
+/* The profile uses the space freed by the layers inside the original frame. */
 :root{--bar:88px}
 .built,.connection,.hint{display:none}
 .hint{position:absolute;bottom:0;left:0;font:11px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .hint i{color:var(--accent);font:16px Inter,sans-serif;margin-left:6px}
 .stack{container-type:inline-size}
-.built{position:absolute;z-index:2;top:0;left:11%;width:78%;padding:0 4cqw 1.4cqw;overflow:hidden;pointer-events:none;border:1px solid #86baff66;border-radius:3cqw;background:linear-gradient(145deg,#1b3966,#0b1732 90%);box-shadow:0 3cqw 7cqw #030e27a6,0 0 7cqw #2b8fff32;transform-origin:50% 100%;opacity:0}
+.built{position:absolute;z-index:2;bottom:0;left:11%;width:78%;padding:0 4cqw 1.4cqw;overflow:hidden;pointer-events:none;border:1px solid #86baff66;border-radius:3cqw;background:linear-gradient(145deg,#1b3966,#0b1732 90%);box-shadow:0 3cqw 7cqw #030e27a6,0 0 7cqw #2b8fff32;transform-origin:50% 0;opacity:0}
 .profile-title{display:flex;align-items:center;gap:2.7cqw;padding:2.8cqw 0 2.4cqw;font-size:3.65cqw;font-weight:650;letter-spacing:-.04em;line-height:1.26}
 .profile-title>span{font-size:4cqw;font-weight:850;letter-spacing:-.085em;display:grid;grid-auto-flow:column;place-content:center;width:9cqw;height:9cqw;background:#0b1934;border:1px solid #86baff55;border-radius:2.4cqw}
 .profile-title small{display:block;text-transform:none;letter-spacing:0;font:480 2.6cqw/1.5 Inter,sans-serif;color:#abceff}
 .profile-row{display:flex;align-items:center;justify-content:space-between;font-size:2.75cqw;font-weight:510;border-top:1px solid var(--line);padding:1.6cqw 0}
 .profile-row span{font-size:2.45cqw;color:#afd2fc;font-weight:470}
-.connection{position:absolute;top:43%;bottom:29%;left:50%;width:2px;background:linear-gradient(transparent,#86dfff,transparent);box-shadow:0 0 14px #118cff;pointer-events:none;transform-origin:bottom}
+.connection{position:absolute;top:45%;bottom:38%;left:50%;width:2px;background:linear-gradient(transparent,#86dfff,transparent);box-shadow:0 0 14px #118cff;pointer-events:none;transform-origin:top}
 .scene-open .built,.scene-open .connection,.scene-open .hint{display:block}
-.scene-open .hero{position:sticky;top:var(--hero-top,var(--bar));z-index:1;pointer-events:none}
-.scene-open .intro,.scene-open .stack{pointer-events:auto}
+.scene-open .hero{position:relative}
 .scene-open .stack{align-self:center;justify-self:center;width:min(100%,calc((100svh - var(--bar) - 40px) * 1.1))}
-.scene-open:not(.mobile-open) #experiencia{display:block;width:46%;position:relative;z-index:2;padding:6vh 0 12vh;border:0}
-.scene-open:not(.mobile-open) .timeline{margin-top:44px}
-.scene-open:not(.mobile-open) .timeline article+article{margin-top:8vh}
-.scene-open .hero{padding-bottom:44px}
 .scene-open .piece{transition:translate .22s cubic-bezier(.2,.78,.22,1)}
-.scene-open:not(.mobile-open) .hero{min-height:min(clamp(510px,48vw,740px),calc(100svh - var(--bar)));padding:22px 0 32px}
-.scene-open:not(.mobile-open) .stack{max-width:calc((100svh - var(--bar) - 60px) * 1.12)}
+@media(min-width:841px){
+  .scene-open .hero{min-height:min(clamp(510px,48vw,740px),calc(100svh - var(--bar)));padding:22px 0 32px}
+  .scene-open .stack{max-width:calc((100svh - var(--bar) - 60px) * 1.12)}
+}
 .scene-open .stack.packed{pointer-events:none}
 .scene-open .packed .solid,.scene-open .packed .piece{pointer-events:none}
 .scene-open .packed .piece{translate:none}
 .hour-track:before{content:'';display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--filled,0));background:var(--accent)}
-.mobile-open .hero:after{content:'';display:block;height:var(--drift)}
-.mobile-open .edge{display:none}
 .exhibit{position:relative;padding-block:clamp(32px,6vh,74px)}
 .exhibit h2{font-size:clamp(34px,3.7vw,58px)}
 .hours{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600;font-size:22px;margin-top:15px;display:flex;align-items:center;gap:5px}
 .hour-track{height:2px;flex:1;background:var(--line);margin-left:10px;--filled:1}
 @media(max-width:840px){
   :root{--bar:70px}
-  .mobile-open .hero{position:relative;top:auto}
-  .mobile-open .stack{will-change:transform}
-  .native-scroll .stack{
-    animation:followScroll auto cubic-bezier(.25,.16,.75,.84) both;
-    animation-timeline:scroll(root);
-    animation-range:var(--from) var(--to);
-  }
-  @keyframes followScroll{
-    from{transform:translate3d(0,0,0)}
-    to{transform:translate3d(0,var(--drift),0)}
-  }
-  .mobile-open .hint{display:none}
-  .mobile-open .built{left:4%;width:92%;top:-4%}
-  .mobile-open .profile-title{font-size:4.7cqw}
-  .mobile-open .profile-title small,.mobile-open .profile-row span{font-size:3.25cqw}
-  .mobile-open .profile-row{font-size:3.55cqw;padding:1.42cqw 0}
-
-.scene-open.mobile-open .hero{padding-bottom:0;gap:0}
-  .mobile-open .intro{margin-bottom:30px}
-
+  .scene-open .edge,.scene-open .hint{display:none}
+  .scene-open .built{left:4%;width:92%}
+  .scene-open .profile-title{font-size:4.7cqw}
+  .scene-open .profile-title small,.scene-open .profile-row span{font-size:3.25cqw}
+  .scene-open .profile-row{font-size:3.55cqw;padding:1.42cqw 0}
 }
 @media(max-height:740px){
   .exhibit{padding-block:26px}

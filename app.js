@@ -188,7 +188,6 @@ function measurePage() {
   const distance = Math.max(1, bounds(previousRole).top + 44 - rail);
   layout = {
     start:header.offsetHeight, rail, distance, height:document.documentElement.scrollHeight,
-    box:opening.classList.contains('scene-open') ? null : bounds(stack),
     chapters:descriptions.map(bounds),
     panels:gallery.classList.contains('tracking') ? null : cards.map(bounds),
     footer:bounds(wave), sections:sections.map(bounds)
@@ -198,15 +197,11 @@ function measurePage() {
 function trackReading() {
   frame = 0;
   if (!layout) measurePage();
-  const {start, box, rail, distance, panels, footer} = layout;
+  const {start, rail, distance, panels, footer} = layout;
   const y = scrollY;
   const bottom = y + innerHeight;
   const space = Math.max(1, innerHeight - start);
   const still = reduced.matches;
-  if (box) {
-    const progress = still ? 0 : smooth((y + start - box.top) / Math.max(1, box.height * .64));
-    stack.style.setProperty('--join', progress * 18 + '%');
-  }
   const traveled = still ? 1 : clamp((y + start + space * .58 - rail) / distance);
   if (traveled !== layout.traveled) {
     route.style.setProperty('--traveled',traveled);
@@ -391,85 +386,55 @@ dialog.addEventListener('close', () => {
   play(updatedPreview, [{ color:'#ffffff', textShadow:'0 0 12px #81baff' },{ textShadow:'none' }], 440, {delay:180});
 });
 
-// The desktop scene stays beside the text. On phones the artwork keeps moving
-// with the document, including while the profile unfolds.
+// Only the contents of the illustration animate. Its frame stays in normal flow.
 const meter = get('.hours span');
 const totalHours = all('.certs li b').reduce((sum, el) => sum + parseInt(el.textContent, 10), 0);
 let scenes;
 let rebuildFrame;
 
 function createOpening(mobile, top, space) {
-  const hero = get('.hero');
-  const intro = get('.intro');
   opening.classList.add('scene-open');
-  opening.classList.toggle('mobile-open', mobile);
-  const object = mobile ? stack : hero;
-  if (object.offsetHeight > space + 8) {
-    opening.classList.remove('scene-open','mobile-open');
+  const card = stack.querySelector('.built');
+  const height = stack.offsetHeight;
+  // The assembled SVG occupies the upper 65% of its viewBox. Leave a gap
+  // above the profile, even when text size changes the card's height.
+  const scale = Math.min(.86, (card.offsetTop / height - .045) / .655);
+  if (scale < .4) {
+    opening.classList.remove('scene-open');
     return;
   }
-  const room = Math.max(0, space - object.offsetHeight);
-  const run = Math.round(mobile ? space * .94 : Math.min(space * .94, hero.offsetHeight));
-  let start = 0;
-  if (mobile) {
-    // Keep the profile below the header at the end. Only offset part of the
-    // scroll, so the graphic never stops or travels against the gesture.
-    const offset = stack.offsetTop;
-    const clearance = Math.max(32, room * .1);
-    start = Math.max(0, Math.round(offset - room * .4 - Math.min(run * .22, room * .4)));
-    const drift = Math.max(0, Math.min(run * .76, run + start - offset + clearance));
-    opening.style.setProperty('--drift', drift + 'px');
-    opening.style.setProperty('--from', start + 'px');
-    opening.style.setProperty('--to', start + run + 'px');
-    if (CSS.supports('animation-timeline:scroll(root)') && CSS.supports('animation-range:0px 1px')) {
-      opening.classList.add('native-scroll');
-    } else {
-      gsap.fromTo(stack, {y:0}, {y:drift, ease:'none',
-        scrollTrigger:{trigger:opening, start, end:start+run, scrub:true}});
-    }
-  } else {
-    opening.style.setProperty('--hero-top', top + room * .2 + 'px');
-  }
+  const start = () => Math.max(mobile ? 48 : 0,
+    stack.getBoundingClientRect().bottom + scrollY - innerHeight);
+  const end = () => stack.getBoundingClientRect().top + scrollY +
+    card.offsetTop - top - Math.min(100, space * .13);
   const tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-    trigger: opening, start:mobile ? start : 'top '+top+'px',
-    end: '+=' + run, scrub:mobile ? true : .22
+    trigger:stack, start, end, scrub:true
   }});
-  // GSAP's y transform resets CSS translate. Leave translate to hover and focus.
-  const shift = stack.offsetHeight * .29;
-  const slide = mobile ? 'none' : 'power1.inOut';
-  for (const i of [0, 1]) {
-    const y = shift / (i + 1);
+  // Keep Interface at the top. Move API and Dados up with their labels,
+  // leaving the CSS translate property free for hover and keyboard focus.
+  for (const i of [1, 2]) {
+    const y = -height * .145 * i;
     tl.fromTo(get('.piece' + i), {'--layer-shift':'0px'},
-      {'--layer-shift':y+'px', duration:.47, ease:slide}, 0)
-      .to(layerLinks[i], {yPercent:-50, y, duration:.47, ease:slide}, 0);
+      {'--layer-shift':y+'px', duration:.58, ease:'sine.inOut'}, 0)
+      .to(layerLinks[i], {yPercent:-50, y, duration:.58, ease:'sine.inOut'}, 0);
   }
   tl.to('.hint',{autoAlpha:0, y:-8, duration:.13},0)
-    .to('.stack a,.piece > path,.piece > circle,.guides',{autoAlpha:0,duration:.19},.19)
-    .to('.diagram',{scale:.82, yPercent:8, transformOrigin:'50% 62%',
-      duration:mobile ? .73 : .43, ease:mobile ? 'sine.out' : 'power2.inOut'},.27)
-    .fromTo('.connection',{scaleY:0,opacity:0},{scaleY:1,opacity:.9,duration:.18},.35)
-    .fromTo('.built',{autoAlpha:0,rotationX:66,scale:.56,yPercent:55,transformPerspective:800},
-      {autoAlpha:1,rotationX:0,scale:1,yPercent:0,duration:.35,ease:'power2.out'},.43)
-    .from('.profile-title,.profile-row',{y:10,autoAlpha:0,stagger:mobile ? .045 : .065,duration:.185},mobile ? .56 : .62);
+    .to('.stack a,.piece > path,.piece > circle,.guides',{autoAlpha:0,duration:.18},.22)
+    .to('.diagram',{scale,transformOrigin:'50% 0%',duration:.4,ease:'sine.inOut'},.3)
+    .fromTo('.connection',{scaleY:0,opacity:0},{scaleY:1,opacity:.9,duration:.16},.56)
+    .fromTo(card,{autoAlpha:0,scale:.97,y:8},{autoAlpha:1,scale:1,y:0,duration:.3,ease:'sine.out'},.57)
+    .from('.profile-title,.profile-row',{y:5,autoAlpha:0,stagger:.035,duration:.29,ease:'power2.out'},.605);
   if (!mobile) {
     pieces.forEach((piece,i) => {
       tl.fromTo(piece.querySelector('.edge'),{'--pass':0},{'--pass':1,duration:.24},(2-i)*.13);
     });
-    // Keep this text locked to the page so fast scrolling never covers the next title.
-    gsap.fromTo(intro,{y:0,autoAlpha:1},{y:-run*.46,autoAlpha:0,ease:'power1.in',
-      scrollTrigger:{trigger:opening,start:'top '+top+'px',end:'+='+run*.46,scrub:true}});
-
-  }
-  tl.eventCallback('onUpdate', () => {
-    const packed = tl.progress() > .36;
-    if (packed !== stack.classList.contains('packed')) stack.classList.toggle('packed',packed);
-  });
-  // The mobile progress rail already tracks reading. Keep the text legible
-  // without compositing two full paragraphs on every frame.
-  if (!mobile) {
     gsap.fromTo('.timeline article',{opacity:.66},{opacity:1,stagger:.42,ease:'none',
       scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:.18}});
   }
+  tl.eventCallback('onUpdate', () => {
+    const packed = tl.progress() >= .4;
+    if (packed !== stack.classList.contains('packed')) stack.classList.toggle('packed',packed);
+  });
 }
 
 function createSkills(mobile) {
@@ -498,8 +463,7 @@ function rebuild() {
   rebuildFrame = 0;
   scenes?.revert();
   scenes = null;
-  opening.classList.remove('scene-open','mobile-open','native-scroll');
-  stack.style.removeProperty('--join');
+  opening.classList.remove('scene-open');
   stack.classList.remove('packed');
   gallery.classList.remove('tracking');
   meter.textContent = totalHours;
