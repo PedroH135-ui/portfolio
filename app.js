@@ -90,39 +90,147 @@ openTechnology();
 addEventListener('hashchange', openTechnology);
 
 const stack = get('.stack');
-all('.stack a').forEach((link, i) => {
-  const piece = get('.piece' + i);
-  piece.onclick = () => link.click();
-  link.addEventListener('click', () => { get(link.hash).open = true; });
+const plane = get('.layer-plane');
+const pointerLight = get('.pointer-light');
+const layers = all('.layer');
+// The SVG paints back to front, but interactions follow Interface → API → Dados.
+const plates = layers.map((_, i) => get('.piece' + i));
+const copies = all('.layer-copy');
+const signals = all('.signals use');
+const flowToggle = get('.flow-toggle');
+const flowDirection = get('.flow-direction');
+const sequence = [0, 1, 2, 1]; // request on the right, response on the left
+let step = 0;
+let paused = false;
+let inView = false;
+let hovered = null;
+let focused = null;
+let packet;
+
+function displayLayer(index) {
+  for (let i = 0; i < layers.length; i++) {
+    const active = index === i;
+    layers[i].setAttribute('aria-pressed', String(active));
+    copies[i].inert = !active;
+    plates[i].classList.toggle('lit', active);
+  }
+}
+
+function updateFlow() {
+  const preview = hovered ?? focused;
+  const manual = preview !== null || get('#layer-info').contains(document.activeElement);
+  const running = inView && !document.hidden && !paused && !manual && !reduced.matches;
+  stack.classList.toggle('resting', !running);
+  stack.classList.toggle('exploring', preview !== null || paused);
+  flowToggle.hidden = reduced.matches;
+  flowToggle.title = paused ? 'Retomar animação' : 'Pausar animação';
+  flowToggle.setAttribute('aria-label', flowToggle.title);
+  flowToggle.classList.toggle('paused', paused);
+  displayLayer(preview ?? sequence[step]);
+  if (!running) {
+    packet?.pause();
+    return;
+  }
+  if (packet) {
+    packet.play();
+    return;
+  }
+  // A single animated stroke also serves as the clock for each leg.
+  stack.classList.toggle('returning', step >= 2);
+  flowDirection.textContent = step >= 2 ? '↑ Resposta' : '↓ Requisição';
+  packet = signals[step].animate([
+    {strokeDashoffset:0, opacity:0},
+    {strokeDashoffset:0, opacity:1, offset:.16},
+    {strokeDashoffset:-.96, opacity:1, offset:.92},
+    {strokeDashoffset:-.96, opacity:0}
+  ], {duration:4400, easing:'ease-in-out'});
+  packet.onfinish = () => {
+    packet = null;
+    step = (step + 1) % sequence.length;
+    updateFlow();
+  };
+}
+
+function selectLayer(i) {
+  packet?.cancel();
+  packet = null;
+  step = sequence.indexOf(i);
+  paused = true;
+  hovered = focused = null;
+  updateFlow();
+}
+
+layers.forEach((button, i) => {
+  const piece = plates[i];
   const leader = piece.querySelector(':scope > path');
   leader.setAttribute('pathLength', '1');
   const edge = document.createElementNS('http://www.w3.org/2000/svg','path');
   edge.setAttribute('d', get('#rim').getAttribute('d'));
-  edge.setAttribute('pathLength', '1');
   edge.setAttribute('class', 'edge');
   piece.querySelector('.solid').append(edge);
-  function light(on) {
-    piece.classList.toggle('lit', on);
-    link.classList.toggle('lit', on);
-  }
-  for (const target of [piece, link]) {
-    target.onpointerenter = event => {
-      if (event.pointerType !== 'touch') light(true);
-    };
-    target.onpointerleave = event => {
-      if (event.pointerType !== 'touch') light(false);
-    };
-    // A scroll cancels the pointer. Only a completed tap should lift the layer.
-    target.addEventListener('pointerup', event => {
-      if (event.pointerType === 'touch') {
-        light(true);
-        setTimeout(() => light(false), 280);
-      }
+  for (const target of [piece, button]) {
+    target.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch' || paused || get('#layer-info').contains(document.activeElement)) return;
+      hovered = i;
+      updateFlow();
     });
+    target.addEventListener('click', () => selectLayer(i));
   }
-  link.onfocus = () => light(true);
-  link.onblur = () => light(false);
+  button.addEventListener('focus', () => {
+    focused = i;
+    hovered = null;
+    updateFlow();
+  });
+  const link = copies[i].querySelector('a');
+  link.addEventListener('click', () => { get(link.hash).open = true; });
 });
+
+stack.addEventListener('pointerleave', () => {
+  hovered = null;
+  updateFlow();
+});
+stack.addEventListener('focusout', event => {
+  if (!get('#layer-info').contains(event.relatedTarget)) focused = null;
+  queueMicrotask(updateFlow);
+});
+flowToggle.addEventListener('click', () => {
+  if (hovered !== null && !paused) selectLayer(hovered);
+  else {
+    paused = !paused;
+    hovered = focused = null;
+    updateFlow();
+  }
+});
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  updateFlow();
+}, {threshold:0}).observe(stack);
+document.addEventListener('visibilitychange', updateFlow);
+reduced.addEventListener('change', updateFlow);
+updateFlow();
+
+// Pointer tilt affects the drawing only. Scroll and touch stay native.
+let tiltFrame;
+function resetTilt() {
+  cancelAnimationFrame(tiltFrame);
+  plane.style.removeProperty('transform');
+  pointerLight.style.opacity = '0';
+}
+plane.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  cancelAnimationFrame(tiltFrame);
+  tiltFrame = requestAnimationFrame(() => {
+    const rect = plane.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - .5;
+    const y = (event.clientY - rect.top) / rect.height - .5;
+    plane.style.transform = 'perspective(950px) rotateX(' + (-6*y) + 'deg) rotateY(' + (8*x) + 'deg)';
+    pointerLight.style.transform = 'translate(' + (x * 150) + '%, ' + (y * 150) + '%)';
+    pointerLight.style.opacity = '1';
+  });
+});
+plane.addEventListener('pointerleave', resetTilt);
+reduced.addEventListener('change', resetTilt);
+
 // Each position is derived from the viewport, never from elapsed time or scroll direction.
 const opening = get('.opening');
 const header = get('header');
@@ -135,8 +243,6 @@ const descriptions = all('.project-info');
 const projectLinks = all('.project-nav a');
 let currentProject = -1;
 const wave = get('.wave');
-const pieces = all('.piece');
-const layerLinks = all('.stack a');
 const clamp = n => Math.min(1, Math.max(0, n));
 function smooth(n) {
   const t = clamp(n);
@@ -178,6 +284,28 @@ function updateDock(y, index, fraction) {
 }
 const route = get('.route');
 const tip = get('.route i');
+const circuit = get('.circuit');
+const guides = get('.guides');
+
+// Move the plates inside their frame. The frame itself follows native scrolling.
+function foldStack(y, still) {
+  const {from, to, unit} = layout.fold;
+  const progress = still ? 0 : smooth((y - from) / (to - from));
+  if (progress === layout.fold.progress) return;
+  layout.fold.progress = progress;
+  // The SVG uses 124 units between layers. Keep their labels and wires attached.
+  const gap = 56 * progress;
+  const lift = -16 * progress;
+  plates.forEach((plate, i) => {
+    const dy = (lift + (1 - i) * gap) * unit;
+    plate.style.transform = progress ? `translate3d(0,${dy}px,0)` : '';
+    layers[i].style.transform = progress ? `translateY(calc(-50% + ${dy}px))` : '';
+  });
+  // The wires span 217 SVG units from the upper connector to the lower one.
+  circuit.style.transform = progress ? `translateY(${lift * unit}px) scaleY(${1 - 2 * gap / 217})` : '';
+  guides.style.opacity = progress ? 1 - progress * .7 : '';
+}
+
 function measurePage() {
   const y = scrollY;
   function bounds(el) {
@@ -186,8 +314,13 @@ function measurePage() {
   }
   const rail = bounds(timeline).top + 14;
   const distance = Math.max(1, bounds(previousRole).top + 44 - rail);
+  const drawing = stack.getBoundingClientRect();
+  const unit = drawing.width / 630;
+  const top = drawing.top + y;
+  const from = Math.max(0, top - innerHeight * .72);
   layout = {
     start:header.offsetHeight, rail, distance, height:document.documentElement.scrollHeight,
+    fold:{from, to:Math.max(from + 310 * unit, top - header.offsetHeight + 160 * unit), unit},
     chapters:descriptions.map(bounds),
     panels:gallery.classList.contains('tracking') ? null : cards.map(bounds),
     footer:bounds(wave), sections:sections.map(bounds)
@@ -202,6 +335,7 @@ function trackReading() {
   const bottom = y + innerHeight;
   const space = Math.max(1, innerHeight - start);
   const still = reduced.matches;
+  foldStack(y, still);
   const traveled = still ? 1 : clamp((y + start + space * .58 - rail) / distance);
   if (traveled !== layout.traveled) {
     route.style.setProperty('--traveled',traveled);
@@ -269,10 +403,11 @@ function introduceStack() {
     if (sessionStorage.getItem('oceano.intro')) return;
     sessionStorage.setItem('oceano.intro', '1');
   } catch { return; }
+  play(get('.intro h1'), [{opacity:.62,transform:'translateY(14px)'},{opacity:1,transform:'none'}], 760);
   const tempo = widthQuery.matches ? 1.25 : 1;
-  pieces.forEach((piece, i) => {
-    const offset = (i - 1) * 15;
-    const draw = {delay:(330 + i * 70) * tempo, fill:'backwards'};
+  plates.forEach((piece, i) => {
+    const offset = (1 - i) * 15;
+    const draw = {delay:(330 + (2 - i) * 70) * tempo, fill:'backwards'};
     play(piece.querySelector('.solid'), [
       { translate: '0 ' + offset + '%', opacity: .68 },
       { translate: '0 0', opacity: 1 }
@@ -281,7 +416,7 @@ function introduceStack() {
       { strokeDasharray: '1', strokeDashoffset: 1 },
       { strokeDasharray: '1', strokeDashoffset: 0 }
     ], 410 * tempo, draw);
-    play(layerLinks[2-i], [{opacity:.35}, {opacity:1}], 370 * tempo, draw);
+    play(layers[i], [{opacity:.35}, {opacity:1}], 370 * tempo, draw);
   });
 }
 introduceStack();
@@ -386,54 +521,26 @@ dialog.addEventListener('close', () => {
   play(updatedPreview, [{ color:'#ffffff', textShadow:'0 0 12px #81baff' },{ textShadow:'none' }], 440, {delay:180});
 });
 
-// Only the contents of the illustration animate. Its frame stays in normal flow.
 const meter = get('.hours span');
 const totalHours = all('.certs li b').reduce((sum, el) => sum + parseInt(el.textContent, 10), 0);
 let scenes;
 let rebuildFrame;
 
-function createOpening(mobile, top, space) {
-  opening.classList.add('scene-open');
-  const card = stack.querySelector('.built');
-  const height = stack.offsetHeight;
-  // The assembled SVG occupies the upper 65% of its viewBox. Leave a gap
-  // above the profile, even when text size changes the card's height.
-  const scale = Math.min(.86, (card.offsetTop / height - .045) / .655);
-  if (scale < .4) {
-    opening.classList.remove('scene-open');
-    return;
-  }
-  const start = () => Math.max(mobile ? 48 : 0,
-    stack.getBoundingClientRect().bottom + scrollY - innerHeight);
-  const end = () => stack.getBoundingClientRect().top + scrollY +
-    card.offsetTop - top - Math.min(100, space * .13);
-  const tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-    trigger:stack, start, end, scrub:true
-  }});
-  // Keep Interface at the top. Move API and Dados up with their labels,
-  // leaving the CSS translate property free for hover and keyboard focus.
-  for (const i of [1, 2]) {
-    const y = -height * .145 * i;
-    tl.fromTo(get('.piece' + i), {'--layer-shift':'0px'},
-      {'--layer-shift':y+'px', duration:.58, ease:'sine.inOut'}, 0)
-      .to(layerLinks[i], {yPercent:-50, y, duration:.58, ease:'sine.inOut'}, 0);
-  }
-  tl.to('.hint',{autoAlpha:0, y:-8, duration:.13},0)
-    .to('.stack a,.piece > path,.piece > circle,.guides',{autoAlpha:0,duration:.18},.22)
-    .to('.diagram',{scale,transformOrigin:'50% 0%',duration:.4,ease:'sine.inOut'},.3)
-    .fromTo('.connection',{scaleY:0,opacity:0},{scaleY:1,opacity:.9,duration:.16},.56)
-    .fromTo(card,{autoAlpha:0,scale:.97,y:8},{autoAlpha:1,scale:1,y:0,duration:.3,ease:'sine.out'},.57)
-    .from('.profile-title,.profile-row',{y:5,autoAlpha:0,stagger:.035,duration:.29,ease:'power2.out'},.605);
-  if (!mobile) {
-    pieces.forEach((piece,i) => {
-      tl.fromTo(piece.querySelector('.edge'),{'--pass':0},{'--pass':1,duration:.24},(2-i)*.13);
+function createSectionEntrances() {
+  sections.forEach(section => {
+    const label = section.querySelector('.label');
+    const title = section.querySelector('h2');
+    gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
+      trigger:section, start:'top bottom', end:'clamp(top 67%)', scrub:true
+    }})
+      .from(label,{x:-14,opacity:.4,duration:.55},0)
+      .from(title,{y:22,opacity:.4,duration:.85},.15);
+  });
+  all('.timeline article').forEach(article => {
+    gsap.from(article.querySelectorAll('h3, p'), {
+      y:20,opacity:.52,stagger:.15,ease:'none',
+      scrollTrigger:{trigger:article,start:'top 95%',end:'top 65%',scrub:true}
     });
-    gsap.fromTo('.timeline article',{opacity:.66},{opacity:1,stagger:.42,ease:'none',
-      scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:.18}});
-  }
-  tl.eventCallback('onUpdate', () => {
-    const packed = tl.progress() >= .4;
-    if (packed !== stack.classList.contains('packed')) stack.classList.toggle('packed',packed);
   });
 }
 
@@ -463,8 +570,6 @@ function rebuild() {
   rebuildFrame = 0;
   scenes?.revert();
   scenes = null;
-  opening.classList.remove('scene-open');
-  stack.classList.remove('packed');
   gallery.classList.remove('tracking');
   meter.textContent = totalHours;
   get('.hour-track').style.removeProperty('--filled');
@@ -472,7 +577,7 @@ function rebuild() {
   const space = innerHeight - top;
   if (!reduced.matches && space > 390 && window.gsap && window.ScrollTrigger) {
     scenes = gsap.context(()=>{
-      createOpening(widthQuery.matches,top,space);
+      createSectionEntrances();
       if (!widthQuery.matches && space > 460) {
         gallery.classList.add('tracking');
         sheets.forEach(sheet => sheet.style.removeProperty('transform'));

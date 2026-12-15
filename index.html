@@ -61,7 +61,9 @@
     <p>Na <strong>R5</strong>, atuo na sustentação de aplicações web para o <strong>setor público</strong>. Investigo falhas da interface ao banco de dados e escrevo testes para evitar que elas voltem.</p>
     <div class="actions"><a class="cta" href="#experiencia">Minha experiência <span>↓</span></a><a class="secondary" href="#projetos">Ver projetos <span>↗</span></a></div>
   </div>
-  <div class="art stack" role="group" aria-label="Conheça as tecnologias que uso em cada camada">
+  <div class="art stack" role="group" aria-label="Como trabalho em cada camada da aplicação">
+    <div class="layer-plane">
+    <span class="pointer-light" aria-hidden="true"></span>
     <div class="diagram" aria-hidden="true">
     <svg class="guides" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 630 570">
       <defs>
@@ -96,7 +98,7 @@
       <rect x="0" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="5" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="10" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="15" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="20" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="25" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="30" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="35" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="40" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="45" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="50" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="55" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/></g>
       <g transform="translate(117 69) skewY(-29)" fill="#fff">
       <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
-      <path d="M456 420L506 370H543" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <path d="M456 420L498 454H538" stroke="rgb(113 151 198)" fill="none" stroke-width="1.5"/>
       <circle cx="456" cy="420" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
     </svg>
     <svg class="piece piece1" viewBox="0 0 630 570"><g class="solid" transform="translate(315 266)">
@@ -112,7 +114,7 @@
       <rect width="29" height="5" rx="2.5" fill="rgb(168 190 230)"/><rect width="29" height="5" rx="2.5" fill="rgb(33 167 255)" filter="url(#tiny)" opacity=".5"/></g>
       <g transform="translate(117 69) skewY(-29)" fill="#fff">
       <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
-      <path d="M179 294L119 234H71" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <path d="M179 294L149 308H77" stroke="rgb(113 151 198)" fill="none" stroke-width="1.5"/>
       <circle cx="179" cy="294" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
     </svg>
     <svg class="piece piece0" viewBox="0 0 630 570"><g class="solid" transform="translate(315 142)">
@@ -132,18 +134,51 @@
       <rect width="29" height="5" rx="2.5" fill="rgb(39 136 255)"/><rect width="29" height="5" rx="2.5" fill="rgb(33 167 255)" filter="url(#tiny)" opacity=".5"/></g>
       <g transform="translate(117 69) skewY(-29)" fill="rgb(69 84 107)">
       <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
-      <path d="M442 119L493 68H530" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <path d="M442 119L493 68H530" stroke="rgb(113 151 198)" fill="none" stroke-width="1.5"/>
       <circle cx="442" cy="119" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
     </svg>
+    <svg class="circuit" viewBox="0 0 630 570" fill="none" stroke-linecap="round">
+      <defs>
+        <path id="down" pathLength="1" d="M506 179l35 20q7 4 7 12v29q0 8-7 12l-35 20"/>
+        <path id="up" pathLength="1" d="M124 272l-35-20q-7-4-7-12v-29q0-8 7-12l35-20"/>
+      </defs>
+      <g class="tracks">
+        <use href="#down"/><use href="#down" y="124"/>
+        <use href="#up" y="124"/><use href="#up"/>
+      </g>
+      <g class="signals">
+        <use href="#down"/><use href="#down" y="124"/>
+        <use href="#up" y="124"/><use href="#up"/>
+      </g>
+    </svg>
     </div>
-    <a href="#interfaces">Interface</a><a href="#apis">API</a><a href="#dados">Dados</a>
-    <div class="built" aria-hidden="true">
-      <div class="profile-title"><span>PH<em>.</em></span><div>Pedro Henrique<small>Desenvolvedor full stack</small></div></div>
-      <div class="profile-row"><span>Interface</span>Angular · React · TypeScript</div>
-      <div class="profile-row"><span>Back-end</span>Java · Spring · Node.js</div>
-      <div class="profile-row"><span>Dados</span>SQL · PostgreSQL</div>
+    <button class="layer" type="button" aria-pressed="true" aria-controls="layer-info">Interface</button>
+    <button class="layer" type="button" aria-pressed="false" aria-controls="layer-info">API</button>
+    <button class="layer" type="button" aria-pressed="false" aria-controls="layer-info">Dados</button>
+    <span class="flow-direction" aria-hidden="true">↓ Requisição</span>
     </div>
-    <div class="connection" aria-hidden="true"></div>
+    <div class="layer-panel">
+      <div id="layer-info">
+        <div class="layer-copy">
+          <a href="#interfaces">Angular · React · TypeScript <span aria-hidden="true">↗</span></a>
+          <p>Crio formulários que orientam o usuário e mostram o resultado de cada envio.</p>
+        </div>
+        <div class="layer-copy" inert>
+          <a href="#apis">Java · Spring Boot · Node.js <span aria-hidden="true">↗</span></a>
+          <p>Valido os dados no servidor e traduzo as regras de negócio em respostas para a tela.</p>
+        </div>
+        <div class="layer-copy" inert>
+          <a href="#dados">SQL · PostgreSQL <span aria-hidden="true">↗</span></a>
+          <p>Uso transações para impedir que duas pessoas reservem a última vaga de um evento.</p>
+        </div>
+      </div>
+      <button type="button" class="flow-toggle" aria-label="Pausar animação" title="Pausar animação">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="pause-icon" d="M5 4h3v12H5zm7 0h3v12h-3z"/>
+          <path class="play-icon" d="M5 3.5v13L16 10z"/>
+        </svg>
+      </button>
+    </div>
   </div>
   <span class="hint" aria-hidden="true">Role para explorar <i>↓</i></span>
 </section>
