@@ -165,7 +165,8 @@ button:disabled{opacity:.55;cursor:default}
 .hint{position:absolute;bottom:28px;left:0;font:11px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .hint i{color:var(--accent);font:16px Inter,sans-serif;margin-left:6px}
 .stack{container-type:inline-size;align-self:center;justify-self:center;width:100%;max-width:min(575px,calc((100svh - var(--bar) - 165px) * 1.12));min-width:min(100%,380px)}
-.layer-plane{position:relative;isolation:isolate;background:radial-gradient(#7cadfb30 1px,transparent 1px) center/20px 20px}
+.layer-plane{position:relative;isolation:isolate;background:radial-gradient(#7cadfb30 1px,transparent 1px) center/20px 20px;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .pointer-light{position:absolute;inset:30%;pointer-events:none;opacity:0;background:radial-gradient(ellipse,#388dff35,transparent 70%)}
 .diagram{width:100%;position:relative;pointer-events:none}
 .guides,.piece,.circuit{width:100%;display:block;overflow:visible}
