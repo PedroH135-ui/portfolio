@@ -184,27 +184,27 @@ button:disabled{opacity:.55;cursor:default}
 .edge{pointer-events:none;fill:none;opacity:0;stroke:#a8eeff;stroke-width:3;stroke-linecap:round}
 .piece.lit .edge{opacity:1;filter:drop-shadow(0 0 5px #22baff)}
 .tracks{stroke:#548ec2;stroke-width:1.8;opacity:.65}
-.signals{stroke:#d4faff;stroke-width:9;stroke-dasharray:.04 1;filter:drop-shadow(0 0 5px #32c6ff)}
-.signals use{opacity:0}
+.circuit{overflow:hidden}
+.circuit svg{display:block;width:100%}
+.signal{position:absolute;inset:0;opacity:0;color:#32c6ff}
+.signal:before{content:'';position:absolute;width:1.65%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;background:#e0fbff;box-shadow:0 0 5px currentColor,0 0 11px currentColor}
 .flow-direction{position:absolute;bottom:3%;left:6.5%;color:#8dc8ff;font:600 clamp(10px,2.2cqw,12px)/1.5 'Courier New',monospace}
 .returning .flow-direction{color:#76e2d4}
-.returning .signals{stroke:#c9fff2;filter:drop-shadow(0 0 5px #30cfbc)}
-.resting :is(.signals,.flow-direction){visibility:hidden}
+.returning .signal{color:#30cfbc}
+.resting :is(.signal,.flow-direction){visibility:hidden}
 
-.layer-panel{display:flex;align-items:flex-start;gap:12px;margin:6px auto 0;width:87%;padding:16px 0 0 16px;
+.layer-panel{margin:6px auto 0;width:87%;padding:16px 16px 0;
   border-top:1px solid #81baff40;position:relative}
 .layer-panel:before{content:'';position:absolute;top:-1px;left:0;height:2px;width:33.333%;background:#81c4ff;box-shadow:0 0 10px #3c9dff66}
 .layer-panel:has(.layer-copy:nth-child(2):not([inert])):before{transform:translateX(100%)}
 .layer-panel:has(.layer-copy:nth-child(3):not([inert])):before{transform:translateX(200%)}
-#layer-info{flex:1;min-width:0;display:grid}
+#layer-info{display:grid}
 .layer-copy{grid-area:1/1}
 .layer-copy[inert]{visibility:hidden}
 .layer-copy a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:clamp(14px,1.15vw,17px);font-weight:610;line-height:1.4}
 .layer-copy a:hover,.layer-copy a span{color:var(--accent)}
 .layer-copy p{font-size:clamp(13px,1.02vw,15px);line-height:1.52;margin-top:5px;letter-spacing:-.01em}
-.flow-toggle{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;border:1px solid #81baff47;color:var(--accent)}
-.flow-toggle:hover{background:var(--tint)}
-.flow-toggle:not(.paused) .play-icon,.flow-toggle.paused .pause-icon{display:none}
 
 @media(prefers-reduced-motion:no-preference){
   .layer-plane{transition:transform .3s ease-out;animation:floatLayers 6s ease-in-out infinite}
@@ -227,14 +227,22 @@ button:disabled{opacity:.55;cursor:default}
 }
 @media(max-width:840px){
   :root{--bar:70px}
+  /* Let the finger set the pace. Only the lower plates close the gap. */
+  .layer-plane{animation:none}
+  .stack.native-fold :is(.piece1,.piece2,.layer:nth-of-type(n+2),.circuit){
+    animation:foldWithScroll auto ease-in-out both;
+    animation-timeline:scroll(root block);
+    animation-range:var(--fold-start) var(--fold-end)
+  }
+  @keyframes foldWithScroll{to{transform:var(--fold-target)}}
   .hero{padding-block:45px 36px;gap:30px;min-height:0}
   .hint{display:none}
   .stack{min-width:0;max-width:465px}
   .layer{font-size:clamp(10.5px,2.45vw,13px)}
-  .layer-panel{width:96%;padding-left:2px;margin-top:12px}
+  .layer-panel{width:96%;padding-inline:2px;margin-top:12px}
 }
 @media(max-width:420px){
-  .layer-panel{width:100%;gap:8px}
+  .layer-panel{width:100%}
   .layer{padding-inline:0}
   .layer:nth-of-type(1){right:-1%}
   .layer:nth-of-type(2){left:0}

@@ -96,8 +96,21 @@ const layers = all('.layer');
 // The SVG paints back to front, but interactions follow Interface → API → Dados.
 const plates = layers.map((_, i) => get('.piece' + i));
 const copies = all('.layer-copy');
-const signals = all('.signals use');
-const flowToggle = get('.flow-toggle');
+const signal = get('.signal');
+// Sample each connector once. Only the light moves, without repainting SVG strokes.
+function sampleWire(path) {
+  const length = path.getTotalLength();
+  return Array.from({length:33}, (_, i) => path.getPointAtLength(length * i / 32));
+}
+const downWire = sampleWire(get('#down'));
+const upWire = sampleWire(get('#up'));
+const signals = [downWire, downWire, upWire, upWire].map((points, leg) => {
+  const shift = leg === 1 || leg === 2 ? 124 : 0;
+  return points.map(({x, y}, i) => ({
+    transform:`translate3d(${100*x/630}%,${100*(y+shift)/570}%,0)`,
+    opacity:i === 0 || i === points.length - 1 ? 0 : 1
+  }));
+});
 const flowDirection = get('.flow-direction');
 const sequence = [0, 1, 2, 1]; // request on the right, response on the left
 let step = 0;
@@ -122,10 +135,6 @@ function updateFlow() {
   const running = inView && !document.hidden && !paused && !manual && !reduced.matches;
   stack.classList.toggle('resting', !running);
   stack.classList.toggle('exploring', preview !== null || paused);
-  flowToggle.hidden = reduced.matches;
-  flowToggle.title = paused ? 'Retomar animação' : 'Pausar animação';
-  flowToggle.setAttribute('aria-label', flowToggle.title);
-  flowToggle.classList.toggle('paused', paused);
   displayLayer(preview ?? sequence[step]);
   if (!running) {
     packet?.pause();
@@ -135,15 +144,10 @@ function updateFlow() {
     packet.play();
     return;
   }
-  // A single animated stroke also serves as the clock for each leg.
+  // The light also serves as the clock for each leg.
   stack.classList.toggle('returning', step >= 2);
   flowDirection.textContent = step >= 2 ? '↑ Resposta' : '↓ Requisição';
-  packet = signals[step].animate([
-    {strokeDashoffset:0, opacity:0},
-    {strokeDashoffset:0, opacity:1, offset:.16},
-    {strokeDashoffset:-.96, opacity:1, offset:.92},
-    {strokeDashoffset:-.96, opacity:0}
-  ], {duration:4400, easing:'ease-in-out'});
+  packet = signal.animate(signals[step], {duration:4400, easing:'ease-in-out'});
   packet.onfinish = () => {
     packet = null;
     step = (step + 1) % sequence.length;
@@ -154,8 +158,9 @@ function updateFlow() {
 function selectLayer(i) {
   packet?.cancel();
   packet = null;
+  // Select a layer to read it, or select it again to resume the flow.
+  paused = !paused || sequence[step] !== i;
   step = sequence.indexOf(i);
-  paused = true;
   hovered = focused = null;
   updateFlow();
 }
@@ -186,20 +191,13 @@ layers.forEach((button, i) => {
 });
 
 stack.addEventListener('pointerleave', () => {
+  if (hovered === null) return;
   hovered = null;
   updateFlow();
 });
 stack.addEventListener('focusout', event => {
   if (!get('#layer-info').contains(event.relatedTarget)) focused = null;
   queueMicrotask(updateFlow);
-});
-flowToggle.addEventListener('click', () => {
-  if (hovered !== null && !paused) selectLayer(hovered);
-  else {
-    paused = !paused;
-    hovered = focused = null;
-    updateFlow();
-  }
 });
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
@@ -286,24 +284,45 @@ const route = get('.route');
 const tip = get('.route i');
 const circuit = get('.circuit');
 const guides = get('.guides');
+const scrollTimeline = CSS.supports('animation-timeline:scroll(root block)') &&
+  CSS.supports('animation-range:0px 100px');
 
-// Move the plates inside their frame. The frame itself follows native scrolling.
-function foldStack(y, still) {
-  const {from, to, unit} = layout.fold;
-  const progress = still ? 0 : smooth((y - from) / (to - from));
-  if (progress === layout.fold.progress) return;
-  layout.fold.progress = progress;
-  // The SVG uses 124 units between layers. Keep their labels and wires attached.
-  const gap = 56 * progress;
-  const lift = -16 * progress;
+function positionPlates(progress, property) {
+  const {unit, mobile} = layout.fold;
+  const gap = (mobile ? 38 : 56) * progress;
+  const lift = mobile ? -gap : -16 * progress;
   plates.forEach((plate, i) => {
     const dy = (lift + (1 - i) * gap) * unit;
-    plate.style.transform = progress ? `translate3d(0,${dy}px,0)` : '';
-    layers[i].style.transform = progress ? `translateY(calc(-50% + ${dy}px))` : '';
+    plate.style.setProperty(property, dy ? `translate3d(0,${dy}px,0)` : '');
+    layers[i].style.setProperty(property, dy ? `translateY(calc(-50% + ${dy}px))` : '');
   });
   // The wires span 217 SVG units from the upper connector to the lower one.
-  circuit.style.transform = progress ? `translateY(${lift * unit}px) scaleY(${1 - 2 * gap / 217})` : '';
-  guides.style.opacity = progress ? 1 - progress * .7 : '';
+  circuit.style.setProperty(property, progress ? `translateY(${lift * unit}px) scaleY(${1 - 2 * gap / 217})` : '');
+}
+
+function configureFold() {
+  const {from, to, mobile} = layout.fold;
+  const native = mobile && scrollTimeline && !reduced.matches;
+  layout.fold.native = native;
+  if (native) {
+    positionPlates(0, 'transform');
+    guides.style.opacity = '';
+    stack.style.setProperty('--fold-start', from + 'px');
+    stack.style.setProperty('--fold-end', to + 'px');
+    positionPlates(1, '--fold-target');
+  }
+  stack.classList.toggle('native-fold', native);
+}
+
+// Desktop and browsers without native scroll timelines use the same geometry.
+function foldStack(y, still) {
+  const fold = layout.fold;
+  if (fold.native) return;
+  const progress = still ? 0 : smooth((y - fold.from) / (fold.to - fold.from));
+  if (progress === fold.progress) return;
+  fold.progress = progress;
+  positionPlates(progress, 'transform');
+  guides.style.opacity = progress && !fold.mobile ? 1 - progress * .7 : '';
 }
 
 function measurePage() {
@@ -318,13 +337,16 @@ function measurePage() {
   const unit = drawing.width / 630;
   const top = drawing.top + y;
   const from = Math.max(0, top - innerHeight * .72);
+  const mobile = widthQuery.matches;
+  const to = top - header.offsetHeight + (mobile ? 350 : 160) * unit;
   layout = {
     start:header.offsetHeight, rail, distance, height:document.documentElement.scrollHeight,
-    fold:{from, to:Math.max(from + 310 * unit, top - header.offsetHeight + 160 * unit), unit},
+    fold:{from, to:Math.max(from + 310 * unit, to), unit, mobile},
     chapters:descriptions.map(bounds),
     panels:gallery.classList.contains('tracking') ? null : cards.map(bounds),
     footer:bounds(wave), sections:sections.map(bounds)
   };
+  configureFold();
   route.style.height = distance + 'px';
 }
 function trackReading() {
