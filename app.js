@@ -109,7 +109,16 @@ all('.stack a').forEach((link, i) => {
     target.onpointerenter = event => {
       if (event.pointerType !== 'touch') light(true);
     };
-    target.onpointerleave = () => light(false);
+    target.onpointerleave = event => {
+      if (event.pointerType !== 'touch') light(false);
+    };
+    // A scroll cancels the pointer. Only a completed tap should lift the layer.
+    target.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch') {
+        light(true);
+        setTimeout(() => light(false), 280);
+      }
+    });
   }
   link.onfocus = () => light(true);
   link.onblur = () => light(false);
@@ -425,12 +434,13 @@ function createOpening(mobile, top, space) {
     trigger: opening, start:mobile ? start : 'top '+top+'px',
     end: '+=' + run, scrub:mobile ? true : .22
   }});
-  // Move each label with its slab without changing layout or inherited styles.
+  // GSAP's y transform resets CSS translate. Leave translate to hover and focus.
   const shift = stack.offsetHeight * .29;
   const slide = mobile ? 'none' : 'power1.inOut';
   for (const i of [0, 1]) {
     const y = shift / (i + 1);
-    tl.to(get('.piece' + i), {y, duration:.47, ease:slide}, 0)
+    tl.fromTo(get('.piece' + i), {'--layer-shift':'0px'},
+      {'--layer-shift':y+'px', duration:.47, ease:slide}, 0)
       .to(layerLinks[i], {yPercent:-50, y, duration:.47, ease:slide}, 0);
   }
   tl.to('.hint',{autoAlpha:0, y:-8, duration:.13},0)

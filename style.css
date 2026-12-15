@@ -60,6 +60,8 @@ h3{font-size:clamp(21px,1.9vw,28px);font-weight:560;letter-spacing:-.045em;line-
 .solid{cursor:pointer;pointer-events:visiblePainted}
 .piece0{transform:translateY(var(--join,0%))}
 .piece1{transform:translateY(calc(var(--join,0%) * .5))}
+@property --layer-shift{syntax:"<length>";inherits:false;initial-value:0px}
+.scene-open .piece0,.scene-open .piece1{transform:translate3d(0,var(--layer-shift,0px),0)}
 .stack a:nth-of-type(1){top:calc(11.93% + var(--join,0%))}
 .stack a:nth-of-type(2){top:calc(41% + var(--join,0%) * .5)}
 .piece.lit>circle{r:9px}
