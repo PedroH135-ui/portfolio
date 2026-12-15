@@ -179,7 +179,8 @@ button:disabled{opacity:.55;cursor:default}
 .layer:nth-of-type(1){top:11.93%;right:0}
 .layer:nth-of-type(2){top:54.04%;left:0;min-width:44px}
 .layer:nth-of-type(3){top:79.65%;left:85.5%}
-.layer[aria-pressed=true],.layer:hover{color:#90ddff}
+.layer[aria-pressed=true]{color:#90ddff}
+@media(hover:hover){.layer:hover{color:#90ddff}}
 .piece.lit>circle{r:8px;fill:#5ad7ff}
 .piece.lit>path{stroke:#84d9ff;stroke-width:2}
 .edge{pointer-events:none;fill:none;opacity:0;stroke:#a8eeff;stroke-width:3;stroke-linecap:round}
@@ -214,17 +215,32 @@ button:disabled{opacity:.55;cursor:default}
   .pointer-light{transition:opacity .22s}
   .piece,.layer{transition:translate .34s cubic-bezier(.2,.78,.22,1),color .26s}
   .edge{transition:opacity .36s}
-  .exploring .piece.lit{translate:0 -1.65%}
-  .exploring .piece:has(~ .piece.lit){translate:0 1.4%}
-  .exploring .piece.lit~.piece{translate:0 -3.2%}
-  .exploring .layer[aria-pressed=true]{translate:0 -1.5cqw}
-  .exploring .layer:has(~ .layer[aria-pressed=true]){translate:0 -2.9cqw}
-  .exploring .layer[aria-pressed=true]~.layer{translate:0 1.27cqw}
-  .piece.lit>path{animation:connect .45s ease-out}
+  @media(hover:hover) and (pointer:fine){
+    .exploring .piece.lit{translate:0 -1.65%}
+    .exploring .piece:has(~ .piece.lit){translate:0 1.4%}
+    .exploring .piece.lit~.piece{translate:0 -3.2%}
+    .exploring .layer[aria-pressed=true]{translate:0 -1.5cqw}
+    .exploring .layer:has(~ .layer[aria-pressed=true]){translate:0 -2.9cqw}
+    .exploring .layer[aria-pressed=true]~.layer{translate:0 1.27cqw}
+    .piece.lit>path{animation:connect .45s ease-out}
+  }
   @keyframes connect{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
   .layer-panel:before{transition:transform .42s ease}
   .layer-copy:not([inert]){animation:layerReveal .36s ease-out}
   @keyframes layerReveal{from{opacity:.3;transform:translateY(6px)}}
+}
+@media(hover:none),(pointer:coarse){
+  /* Don't expose the full rectangular SVG to Chrome's native tap effect. */
+  .layer-plane,.layer-plane *{-webkit-tap-highlight-color:transparent}
+  .layer-plane .diagram *{pointer-events:none;cursor:auto}
+  .layer-plane{animation:none;touch-action:manipulation}
+  .layer-plane .layer:not([aria-pressed=true]){color:#c0d1ea}
+  .piece.lit .edge{filter:none;opacity:.65}
+  .layer-copy:not([inert]){animation:none}
+  @media(prefers-reduced-motion:no-preference){
+    .layer-copy{transition:opacity .25s ease,visibility .25s}
+    .layer-copy[inert]{opacity:0}
+  }
 }
 @media(max-width:840px){
   :root{--bar:70px}

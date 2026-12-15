@@ -91,6 +91,7 @@ addEventListener('hashchange', openTechnology);
 
 const stack = get('.stack');
 const plane = get('.layer-plane');
+const touchDiagram = matchMedia('(hover:none), (pointer:coarse)');
 const pointerLight = get('.pointer-light');
 const layers = all('.layer');
 // The SVG paints back to front, but interactions follow Interface → API → Dados.
@@ -155,15 +156,47 @@ function updateFlow() {
   };
 }
 
-function selectLayer(i) {
+function selectLayer(i, touch = false) {
+  // A tap follows the chosen layer without stopping the automatic sequence.
+  if (touch && !paused && sequence[step] === i && !stack.classList.contains('resting')) return;
   packet?.cancel();
   packet = null;
-  // Select a layer to read it, or select it again to resume the flow.
-  paused = !paused || sequence[step] !== i;
-  step = sequence.indexOf(i);
+  paused = !touch && (!paused || sequence[step] !== i);
+  if (sequence[step] !== i) step = sequence.indexOf(i);
   hovered = focused = null;
   updateFlow();
 }
+
+// On touch screens the SVG is visual only. Test the original vector outlines
+// in local coordinates so the targets follow the plates even during scrolling.
+function plateAt(x, y) {
+  const point = new DOMPoint(x, y);
+  const face = get('#face');
+  const side = get('#side');
+  return plates.findIndex(plate => {
+    const matrix = plate.querySelector('.solid').getScreenCTM();
+    if (!matrix) return false;
+    const local = point.matrixTransform(matrix.inverse());
+    if (face.isPointInFill(local) || side.isPointInFill(local)) return true;
+    const dot = plate.querySelector(':scope > circle').getBoundingClientRect();
+    return Math.hypot(x - dot.x - dot.width / 2, y - dot.y - dot.height / 2) <= 12;
+  });
+}
+
+let tap;
+plane.addEventListener('pointerdown', event => {
+  tap = touchDiagram.matches && event.target === plane && event.isPrimary && event.button === 0
+    ? {id:event.pointerId, x:event.clientX, y:event.clientY} : null;
+});
+plane.addEventListener('pointercancel', () => { tap = null; });
+plane.addEventListener('pointerup', event => {
+  const start = tap;
+  tap = null;
+  if (!start || event.pointerId !== start.id || event.target !== plane) return;
+  if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) return;
+  const i = plateAt(event.clientX, event.clientY);
+  if (i !== -1) selectLayer(i, true);
+});
 
 layers.forEach((button, i) => {
   const piece = plates[i];
@@ -179,9 +212,13 @@ layers.forEach((button, i) => {
       hovered = i;
       updateFlow();
     });
-    target.addEventListener('click', () => selectLayer(i));
+    target.addEventListener('click', event => {
+      const touch = event.pointerType === 'touch' || (touchDiagram.matches && event.detail > 0);
+      selectLayer(i, touch);
+    });
   }
   button.addEventListener('focus', () => {
+    if (!button.matches(':focus-visible')) return;
     focused = i;
     hovered = null;
     updateFlow();
