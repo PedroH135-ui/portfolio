@@ -4,14 +4,14 @@
 !/style.css
 !/build.cjs
 !/vercel.json
-!/assets/
+!/assets
 /assets/*
 !/assets/gsap.min.js
 !/assets/ScrollTrigger.min.js
 !/assets/inter.woff2
 !/assets/inter-license.txt
-!/output/
+!/output
 /output/*
-!/output/pdf/
+!/output/pdf
 /output/pdf/*
 !/output/pdf/Pedro-Henrique-Curriculo.pdf
