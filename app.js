@@ -214,7 +214,8 @@ function trackReading() {
     cards[selected].classList.add('current');
   }
   panels?.forEach((rect, i) => {
-    const reveal = still ? 1 : smooth((bottom - rect.top) / Math.min(space * .55, rect.height * 1.1));
+    const travel = Math.min(space * .55, rect.height * (widthQuery.matches ? 1.75 : 1.1));
+    const reveal = still ? 1 : smooth((bottom - rect.top) / travel);
     cards[i].style.setProperty('--enter', 1 - reveal);
   });
   const tide = still ? 1 : smooth((bottom - footer.top) / (footer.height + 35));
@@ -253,17 +254,19 @@ function introduceStack() {
     if (sessionStorage.getItem('oceano.intro')) return;
     sessionStorage.setItem('oceano.intro', '1');
   } catch { return; }
+  const tempo = widthQuery.matches ? 1.25 : 1;
   pieces.forEach((piece, i) => {
     const offset = (i - 1) * 15;
+    const draw = {delay:(330 + i * 70) * tempo, fill:'backwards'};
     play(piece.querySelector('.solid'), [
       { translate: '0 ' + offset + '%', opacity: .68 },
       { translate: '0 0', opacity: 1 }
-    ], 780);
+    ], 780 * tempo);
     play(piece.querySelector(':scope > path'), [
       { strokeDasharray: '1', strokeDashoffset: 1 },
       { strokeDasharray: '1', strokeDashoffset: 0 }
-    ], 410, {delay:330 + i * 70, fill:'backwards'});
-    play(layerLinks[2-i], [{opacity:.35}, {opacity:1}], 370, {delay:330 + i * 70, fill:'backwards'});
+    ], 410 * tempo, draw);
+    play(layerLinks[2-i], [{opacity:.35}, {opacity:1}], 370 * tempo, draw);
   });
 }
 introduceStack();
@@ -386,14 +389,14 @@ function createOpening(mobile, top, space) {
     return;
   }
   const hold = top + (space - object.offsetHeight) * (mobile ? .4 : .2);
-  const run = Math.round(mobile ? Math.min(space * .58, stack.offsetHeight * 1.23)
-    : Math.min(space * .94, hero.offsetHeight));
+  // A narrow illustration should not shorten the scroll needed to read the profile.
+  const run = Math.round(mobile ? space * .94 : Math.min(space * .94, hero.offsetHeight));
   opening.style.setProperty('--hero-top', hold + 'px');
   opening.style.setProperty('--run', run + 'px');
   const offset = mobile ? intro.offsetHeight + 75 : 0;
   const tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
     trigger: opening, start: () => 'top ' + (mobile ? hold - offset : top) + 'px',
-    end: '+=' + run, scrub:.22
+    end: '+=' + run, scrub:mobile ? .42 : .22
   }});
   // Assemble the same three slabs, then unfold the application above them.
   tl.fromTo(stack, {'--join':'0%'}, {'--join':'29%', duration:.47, ease:'power1.inOut'},0)
@@ -418,18 +421,19 @@ function createOpening(mobile, top, space) {
     if (packed !== stack.classList.contains('packed')) stack.classList.toggle('packed',packed);
   });
   gsap.fromTo('.timeline article',{opacity:.66},{opacity:1,stagger:.42,ease:'none',
-    scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:.18}});
+    scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:mobile ? .36 : .18}});
 }
 
-function createSkills() {
+function createSkills(mobile) {
+  const scrub = mobile ? .4 : .2;
   gsap.from('.skills span',{opacity:.34,y:12,stagger:.1,ease:'none',
-    scrollTrigger:{trigger:'.skills',start:'top 94%',end:'bottom 69%',scrub:.20}});
+    scrollTrigger:{trigger:'.skills',start:'top 94%',end:mobile ? 'bottom 55%' : 'bottom 69%',scrub}});
   const count = {value:0};
   const line = get('.hour-track');
   meter.textContent = '0';
   line.style.setProperty('--filled',0);
   const tl = gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
-    trigger:'.certs',start:'top 85%',end:'clamp(bottom 82%)',scrub:.2
+    trigger:'.certs',start:'top 85%',end:mobile ? 'clamp(bottom 62%)' : 'clamp(bottom 82%)',scrub
   }});
   tl.from('.certs li',{x:14,opacity:.45,stagger:.22,duration:.34},0)
     .to(count,{value:totalHours,duration:1,onUpdate:()=>{
@@ -460,7 +464,7 @@ function rebuild() {
         gallery.classList.add('tracking');
         cards.forEach(card => card.style.removeProperty('--enter'));
       }
-      createSkills();
+      createSkills(widthQuery.matches);
     });
     ScrollTrigger.refresh();
   }
