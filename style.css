@@ -216,7 +216,7 @@ button:disabled{opacity:.55;cursor:default}
 .scene-open .packed .solid,.scene-open .packed .piece{pointer-events:none}
 .scene-open .packed .piece{translate:none}
 .hour-track:before{content:'';display:block;width:100%;height:100%;transform-origin:left;transform:scaleX(var(--filled,0));background:var(--accent)}
-.mobile-open .hero:after{content:'';display:block;height:var(--run)}
+.mobile-open .hero:after{content:'';display:block;height:var(--drift)}
 .mobile-open .edge{display:none}
 .exhibit{position:relative;padding-block:clamp(32px,6vh,74px)}
 .exhibit h2{font-size:clamp(34px,3.7vw,58px)}
@@ -225,7 +225,16 @@ button:disabled{opacity:.55;cursor:default}
 @media(max-width:840px){
   :root{--bar:70px}
   .mobile-open .hero{position:relative;top:auto}
-  .mobile-open .stack{position:sticky;top:var(--hero-top)}
+  .mobile-open .stack{will-change:transform}
+  .native-scroll .stack{
+    animation:followScroll auto cubic-bezier(.25,.16,.75,.84) both;
+    animation-timeline:scroll(root);
+    animation-range:var(--from) var(--to);
+  }
+  @keyframes followScroll{
+    from{transform:translate3d(0,0,0)}
+    to{transform:translate3d(0,var(--drift),0)}
+  }
   .mobile-open .hint{display:none}
   .mobile-open .built{left:4%;width:92%;top:-4%}
   .mobile-open .profile-title{font-size:4.7cqw}
