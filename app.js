@@ -277,7 +277,6 @@ const gallery = get('.projects');
 const descriptions = all('.project-info');
 const projectLinks = all('.project-nav a');
 let currentProject = -1;
-const wave = get('.wave');
 const clamp = n => Math.min(1, Math.max(0, n));
 function smooth(n) {
   const t = clamp(n);
@@ -381,7 +380,7 @@ function measurePage() {
     fold:{from, to:Math.max(from + 310 * unit, to), unit, mobile},
     chapters:descriptions.map(bounds),
     panels:gallery.classList.contains('tracking') ? null : cards.map(bounds),
-    footer:bounds(wave), sections:sections.map(bounds)
+    sections:sections.map(bounds)
   };
   configureFold();
   route.style.height = distance + 'px';
@@ -389,7 +388,7 @@ function measurePage() {
 function trackReading() {
   frame = 0;
   if (!layout) measurePage();
-  const {start, rail, distance, panels, footer} = layout;
+  const {start, rail, distance, panels} = layout;
   const y = scrollY;
   const bottom = y + innerHeight;
   const space = Math.max(1, innerHeight - start);
@@ -424,11 +423,6 @@ function trackReading() {
       rect.reveal = reveal;
     }
   });
-  const tide = still ? 1 : smooth((bottom - footer.top) / (footer.height + 35));
-  if (layout.tide !== tide) {
-    wave.style.setProperty('--tide', tide);
-    layout.tide = tide;
-  }
   const focus = y + start + Math.min(140,space * .2);
   const percent = clamp(y / Math.max(1,layout.height - innerHeight));
   const index = percent >= .998 ? links.length - 1 :
@@ -580,6 +574,32 @@ dialog.addEventListener('close', () => {
   play(updatedPreview, [{ color:'#ffffff', textShadow:'0 0 12px #81baff' },{ textShadow:'none' }], 440, {delay:180});
 });
 
+const copyMail = get('.copy-mail');
+const email = get('.mail span');
+const copyResult = get('.copy-result');
+let copyTimer;
+copyMail.hidden = false;
+copyMail.addEventListener('click', async () => {
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(email.textContent);
+    copyMail.classList.add('copied');
+    copyResult.textContent = 'E-mail copiado!';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(email);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyMail.classList.remove('copied');
+    copyResult.textContent = 'Copie o endereço selecionado.';
+  }
+  copyTimer = setTimeout(() => {
+    copyMail.classList.remove('copied');
+    copyResult.textContent = '';
+  }, 2500);
+});
+
 const meter = get('.hours span');
 const totalHours = all('.certs li b').reduce((sum, el) => sum + parseInt(el.textContent, 10), 0);
 let scenes;
@@ -620,9 +640,26 @@ function createSkills(mobile) {
       if (meter.textContent !== value) meter.textContent = value;
       line.style.setProperty('--filled',count.value/totalHours);
     }},0);
-  gsap.from('footer .bottom .logo',{opacity:.4,y:-10,scrollTrigger:{
-    trigger:'.wave',start:'top bottom',end:'bottom bottom-=30',scrub:true
-  }});
+}
+
+// Assemble the three opening layers into a letter, then unfold the plane.
+// The final illustration is the static default when motion is reduced.
+function createFlight() {
+  const length = get('#flight-path').getTotalLength();
+  gsap.timeline({defaults:{ease:'power1.inOut'},scrollTrigger:{
+    trigger:'.flight',start:'center 96%',end:'clamp(center 49%)',scrub:true
+  }})
+    .fromTo('.dispatch',{opacity:1},{opacity:0,duration:.14},.54)
+    .from('.post-base',{y:117,duration:.26},0)
+    .from('.post-top',{y:-117,duration:.26},0)
+    .to('.post-top,.post-middle,.post-base',{opacity:0,duration:.12},.22)
+    .from('.letter',{opacity:0,scaleY:.45,transformOrigin:'50% 50%',duration:.15},.19)
+    .to('.letter',{scaleY:.35,rotation:-18,transformOrigin:'50% 50%',duration:.17},.51)
+    .from('.paper-plane',{opacity:0,duration:.12},.56)
+    .from('.paper-plane',{x:-104,y:57,scale:.57,rotation:10,transformOrigin:'50% 50%',duration:.44},.56)
+    .from('.flight-origin',{opacity:0,duration:.12},.3)
+    .fromTo('.trace',{strokeDasharray:length,strokeDashoffset:length},
+      {strokeDashoffset:0,duration:.56,ease:'none'},.37);
 }
 
 function rebuild() {
@@ -642,6 +679,7 @@ function rebuild() {
         sheets.forEach(sheet => sheet.style.removeProperty('transform'));
       }
       createSkills(widthQuery.matches);
+      createFlight();
     });
     ScrollTrigger.refresh();
   }
