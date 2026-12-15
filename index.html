@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Pedro Henrique, desenvolvedor na R5. Experiência em sustentação de sistemas, APIs, testes e projetos pessoais com inteligência artificial.">
+<title>Pedro Henrique — Desenvolvimento e sustentação de software</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2381baff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/gsap.min.js"></script>
+<script defer src="assets/ScrollTrigger.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="topo">
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<div class="page">
+<div class="bar">
+<header class="wrap">
+  <div class="dock">
+    <a href="#topo" class="logo" aria-label="Pedro Henrique, início">PH<em>.</em></a>
+    <div class="reading" aria-hidden="true">
+      <span class="chapter-number">00</span><span class="chapter">Início</span>
+      <span class="progress"><i></i></span>
+    </div>
+    <button class="menu" aria-label="Menu de navegação" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    <nav id="nav" aria-label="Portfólio">
+      <span class="cursor" aria-hidden="true"></span>
+      <a href="#topo" aria-current="location">Início</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#tecnologias">Tecnologias</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+      <div class="network">
+        <a href="https://github.com/PedroH135-ui" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/pedrohe135/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </nav>
+    <div class="tools">
+      <a class="social" href="https://github.com/PedroH135-ui" aria-label="GitHub de Pedro Henrique" title="GitHub" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      </a>
+      <a class="social" href="https://www.linkedin.com/in/pedrohe135/" aria-label="LinkedIn de Pedro Henrique" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2zm1.4 7.4v9.2h2.9V9.4zm1.45-4.6a1.68 1.68 0 100 3.36 1.68 1.68 0 000-3.36zM10.2 9.4v9.2h2.9v-4.55c0-1.3.25-2.38 1.72-2.38 1.4 0 1.48 1.3 1.48 2.46v4.47h2.9v-5.08c0-2.6-.57-4.4-3.48-4.4-1.38 0-2.29.74-2.68 1.47V9.4z"/></svg>
+      </a>
+      <a class="resume" href="output/pdf/Pedro-Henrique-Curriculo.pdf" download="Pedro-Henrique-Curriculo.pdf" aria-label="Baixar currículo em PDF" title="Baixar currículo em PDF">
+        Currículo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+</div>
+<main id="principal" class="wrap">
+<div class="opening">
+<section class="hero">
+  <div class="intro">
+    <div class="label role">Desenvolvedor full stack</div>
+    <h1>Pedro <span>Henrique<em>.</em></span></h1>
+    <p>Na <strong>R5</strong>, atuo na sustentação de aplicações web para o <strong>setor público</strong>. Investigo falhas da interface ao banco de dados e escrevo testes para evitar que elas voltem.</p>
+    <div class="actions"><a class="cta" href="#experiencia">Minha experiência <span>↓</span></a><a class="secondary" href="#projetos">Ver projetos <span>↗</span></a></div>
+  </div>
+  <div class="art stack" role="group" aria-label="Conheça as tecnologias que uso em cada camada">
+    <div class="diagram" aria-hidden="true">
+    <svg class="guides" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 630 570">
+      <defs>
+      <linearGradient id="white" x2=".24" y2="1"><stop offset="0" stop-color="rgb(168 204 255)"/><stop offset="0.3333333333333333" stop-color="rgb(167 202 253)"/><stop offset="0.6666666666666666" stop-color="rgb(150 182 228)"/><stop offset="1" stop-color="rgb(162 197 246)"/></linearGradient>
+      <linearGradient id="whiteSide" ><stop offset="0" stop-color="rgb(139 168 207)"/><stop offset="0.1" stop-color="rgb(161 194 241)"/><stop offset="0.2" stop-color="rgb(158 191 238)"/><stop offset="0.3" stop-color="rgb(150 182 226)"/><stop offset="0.4" stop-color="rgb(141 171 214)"/><stop offset="0.5" stop-color="rgb(131 158 200)"/><stop offset="0.6" stop-color="rgb(121 147 186)"/><stop offset="0.7" stop-color="rgb(110 133 168)"/><stop offset="0.8" stop-color="rgb(112 136 170)"/><stop offset="0.9" stop-color="rgb(125 152 190)"/><stop offset="1" stop-color="rgb(143 173 216)"/></linearGradient>
+      <linearGradient id="red" x2=".24" y2="1"><stop offset="0" stop-color="rgb(130 218 255)"/><stop offset="0.3333333333333333" stop-color="rgb(73 173 255)"/><stop offset="0.6666666666666666" stop-color="rgb(33 135 255)"/><stop offset="1" stop-color="rgb(59 159 255)"/></linearGradient>
+      <linearGradient id="redSide" ><stop offset="0" stop-color="rgb(20 116 247)"/><stop offset="0.1" stop-color="rgb(53 158 255)"/><stop offset="0.2" stop-color="rgb(38 145 255)"/><stop offset="0.3" stop-color="rgb(16 126 255)"/><stop offset="0.4" stop-color="rgb(16 116 252)"/><stop offset="0.5" stop-color="rgb(42 147 255)"/><stop offset="0.6" stop-color="rgb(16 99 229)"/><stop offset="0.7" stop-color="rgb(16 106 234)"/><stop offset="0.8" stop-color="rgb(20 113 247)"/><stop offset="0.9" stop-color="rgb(32 137 255)"/><stop offset="1" stop-color="rgb(89 189 255)"/></linearGradient>
+      <linearGradient id="dark" x2=".24" y2="1"><stop offset="0" stop-color="#141517"/><stop offset="0.3333333333333333" stop-color="#323236"/><stop offset="0.6666666666666666" stop-color="#46474a"/><stop offset="1" stop-color="#27282b"/></linearGradient>
+      <linearGradient id="darkSide" ><stop offset="0" stop-color="#1b1c20"/><stop offset="0.1" stop-color="#393a3f"/><stop offset="0.2" stop-color="#303136"/><stop offset="0.3" stop-color="#232427"/><stop offset="0.4" stop-color="#191a1e"/><stop offset="0.5" stop-color="#27282c"/><stop offset="0.6" stop-color="#101115"/><stop offset="0.7" stop-color="#111216"/><stop offset="0.8" stop-color="#17181b"/><stop offset="0.9" stop-color="#24252a"/><stop offset="1" stop-color="#343539"/></linearGradient>
+      <filter id="blur" x="-60%" y="-80%" width="220%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+      <filter id="tiny" x="-80%" y="-150%" width="260%" height="400%"><feGaussianBlur stdDeviation="3"/></filter>
+      <path id="face" d="M-187 -15L-27 -104 Q0 -119 27 -104 L187 -15 Q214 0 187 15 L27 104 Q0 119 -27 104 L-187 15 Q-214 0 -187 -15Z"/>
+      <path id="side" d="M-200.5 0H200.5V36 Q200.5 43.5 187 51 L27 140 Q0 155 -27 140 L-187 51 Q-200.5 43.5 -200.5 36Z"/>
+      <path id="rim" d="M-200.5 0Q-200.5 7.5 -187 15 L-27 104 Q0 119 27 104 L187 15 Q200.5 7.5 200.5 0"/>
+      </defs>
+      <g fill="none" stroke="rgb(112 135 164)" stroke-dasharray="4 6">
+      <path d="M115 139V393M515 139V393M315 16V540M30 89L315 248L600 89M30 438L315 279L600 438M45 244L315 394L585 244"/>
+      </g>
+      <g stroke="rgb(94 113 136)"><path d="M77 72h12m-6 -6v12M531 198h12m-6 -6v12M80 424h12m-6 -6v12M514 505h12m-6 -6v12M398 30h12m-6 -6v12"/></g>
+      <use href="#face" transform="translate(314 454) scale(1.04 .79)" fill="#2f2320" filter="url(#blur)" opacity=".23"/>
+    </svg>
+    <svg class="piece piece2" viewBox="0 0 630 570"><g class="solid" transform="translate(315 390)">
+      <use href="#face" transform="translate(0 49) scale(.97)" fill="#17131a" opacity=".35" filter="url(#blur)"/>
+      <use href="#side" fill="url(#darkSide)" stroke="#18191d" stroke-width=".65"/>
+      <use href="#rim" y="34" stroke="#fff" opacity=".48" fill="none"/>
+      <use href="#rim" y="31" stroke="black" opacity=".09" fill="none"/>
+      <use href="#face" fill="url(#dark)" stroke="rgb(69 84 107)" stroke-width="1.2"/>
+      <use href="#face" transform="scale(.986 .978)" stroke="white" stroke-width="1.7" opacity=".14" fill="none"/>
+      <use href="#rim" stroke="white" opacity=".68" fill="none"/>
+      <use href="#face" transform="translate(0 -47) scale(.81)" fill="#090a0b" filter="url(#blur)" opacity=".58"/>
+      <g transform="translate(-162 40) skewY(29)">
+      <rect x="0" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="5" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="10" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="15" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="20" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="25" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="30" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="35" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="40" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="45" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="50" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/><rect x="55" width="2.6" height="14" rx="1.3" fill="#111114" stroke="#666" stroke-width=".4"/></g>
+      <g transform="translate(117 69) skewY(-29)" fill="#fff">
+      <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
+      <path d="M456 420L506 370H543" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <circle cx="456" cy="420" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
+    </svg>
+    <svg class="piece piece1" viewBox="0 0 630 570"><g class="solid" transform="translate(315 266)">
+      <use href="#face" transform="translate(0 49) scale(.97)" fill="rgb(20 79 90)" opacity=".35" filter="url(#blur)"/>
+      <use href="#side" fill="url(#redSide)" stroke="rgb(25 110 227)" stroke-width=".65"/>
+      <use href="#rim" y="34" stroke="rgb(74 160 255)" opacity=".48" fill="none"/>
+      <use href="#rim" y="31" stroke="black" opacity=".09" fill="none"/>
+      <use href="#face" fill="url(#red)" stroke="rgb(130 211 255)" stroke-width="1.2"/>
+      <use href="#face" transform="scale(.986 .978)" stroke="white" stroke-width="1.7" opacity=".7" fill="none"/>
+      <use href="#rim" stroke="white" opacity=".68" fill="none"/>
+      <use href="#face" transform="translate(0 -47) scale(.81)" fill="rgb(16 98 191)" filter="url(#blur)" opacity=".58"/>
+      <g transform="translate(-162 40) skewY(29)">
+      <rect width="29" height="5" rx="2.5" fill="rgb(168 190 230)"/><rect width="29" height="5" rx="2.5" fill="rgb(33 167 255)" filter="url(#tiny)" opacity=".5"/></g>
+      <g transform="translate(117 69) skewY(-29)" fill="#fff">
+      <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
+      <path d="M179 294L119 234H71" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <circle cx="179" cy="294" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
+    </svg>
+    <svg class="piece piece0" viewBox="0 0 630 570"><g class="solid" transform="translate(315 142)">
+      <use href="#face" transform="translate(0 49) scale(.97)" fill="#17131a" opacity=".35" filter="url(#blur)"/>
+      <use href="#side" fill="url(#whiteSide)" stroke="rgb(110 133 164)" stroke-width=".65"/>
+      <use href="#rim" y="34" stroke="#fff" opacity=".48" fill="none"/>
+      <use href="#rim" y="31" stroke="black" opacity=".09" fill="none"/>
+      <use href="#face" fill="url(#white)" stroke="rgb(127 154 188)" stroke-width="1.2"/>
+      <use href="#face" transform="scale(.986 .978)" stroke="white" stroke-width="1.7" opacity=".7" fill="none"/>
+      <use href="#rim" stroke="white" opacity=".68" fill="none"/>
+      <g transform="translate(0 -3) scale(1 .62)"><path d="M-49 -46L-103 0L-49 46M49 -46L103 0L49 46M21 -70L-21 70" id="code" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <use href="#code" stroke="#555" stroke-width="17" y="10" filter="url(#tiny)"/>
+      <use href="#code" stroke="#050608" stroke-width="18" y="5"/>
+      <use href="#code" stroke="#2c2d31" stroke-width="18"/>
+      </g>
+      <g transform="translate(-162 40) skewY(29)">
+      <rect width="29" height="5" rx="2.5" fill="rgb(39 136 255)"/><rect width="29" height="5" rx="2.5" fill="rgb(33 167 255)" filter="url(#tiny)" opacity=".5"/></g>
+      <g transform="translate(117 69) skewY(-29)" fill="rgb(69 84 107)">
+      <circle cx="0" r="2.6"/><circle cx="10" r="2.6"/><circle cx="20" r="2.6"/></g></g>
+      <path d="M442 119L493 68H530" stroke="rgb(67 82 99)" fill="none" stroke-width="1.2"/>
+      <circle cx="442" cy="119" r="6" fill="rgb(39 140 255)" stroke="white" stroke-width="2"/>
+    </svg>
+    </div>
+    <a href="#interfaces">Interface</a><a href="#apis">API</a><a href="#dados">Dados</a>
+    <div class="built" aria-hidden="true">
+      <div class="profile-title"><span>PH<em>.</em></span><div>Pedro Henrique<small>Desenvolvedor full stack</small></div></div>
+      <div class="profile-row"><span>Interface</span>Angular · React · TypeScript</div>
+      <div class="profile-row"><span>Back-end</span>Java · Spring · Node.js</div>
+      <div class="profile-row"><span>Dados</span>SQL · PostgreSQL</div>
+    </div>
+    <div class="connection" aria-hidden="true"></div>
+  </div>
+  <span class="hint" aria-hidden="true">Role para explorar <i>↓</i></span>
+</section>
+<section id="experiencia" class="strip">
+  <div>
+    <div class="label">Experiência</div>
+    <h2>Minha trajetória<br>na R5<em>.</em></h2>
+    <p><strong>Desenvolvedor de software júnior</strong><br>R5 Inteligência Digital · Desde junho de 2026</p>
+  </div>
+  <div class="timeline">
+    <span class="route" aria-hidden="true"><i></i></span>
+    <article>
+      <small>Dezembro de 2026 — Atual</small>
+      <h3>Sustentação no setor público</h3>
+      <p>Na equipe de sustentação, transformo relatos de usuários em cenários que consigo reproduzir. Comparo o que a tela exibe com a resposta da API e uso SQL para conferir o que foi gravado.</p>
+      <p>Depois da correção, repito o cenário original, verifico os fluxos relacionados e registro evidências para a equipe validar a entrega.</p>
+    </article>
+    <article>
+      <small>Junho de 2026 — Projetos anteriores</small>
+      <h3>Manutenção e evolução de aplicações web</h3>
+      <p>Comecei na R5 atendendo diferentes projetos web. Implementei melhorias em interfaces e APIs e corrigi erros em fluxos já utilizados. Em uma validação de formulário, por exemplo, confiro se a tela e o servidor tratam a mesma entrada de forma consistente.</p>
+      <p>Acompanhei as mudanças desde a revisão do código no Git até as verificações de integração contínua e os testes em homologação.</p>
+    </article>
+  </div>
+</section>
+</div>
+<section id="projetos" class="wide exhibit">
+  <div class="label">Projetos pessoais</div>
+  <h2>O que construo por conta própria<em>.</em></h2>
+  <div class="project-nav" role="group" aria-label="Ir para um projeto">
+    <a href="#finance"><span>01</span> Java Finance</a>
+    <a href="#comunia"><span>02</span> ComunIA</a>
+    <a href="#grifa"><span>03</span> Grifa</a>
+    <a href="#oficio"><span>04</span> Ofício</a>
+  </div>
+  <div class="projects">
+    <article aria-labelledby="finance-title">
+      <div class="project-info" id="finance">
+        <small>01 / Finanças pessoais</small>
+        <h3 id="finance-title">Java Finance</h3>
+        <p>Criei um painel para separar o dinheiro disponível hoje do que já está comprometido com contas futuras. Ele reúne movimentações, orçamentos por categoria e previsões de saldo.</p>
+        <p class="choice"><strong>Decisão técnica</strong>Separei os lançamentos previstos dos efetivados. Uma despesa agendada aparece na projeção e só altera o saldo realizado quando é confirmada.</p>
+        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Flyway</span></div>
+        <div class="project-actions"><a class="source-link" href="https://github.com/PedroH135-ui/java-finance" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a></div>
+      </div>
+      <div class="canvas finance" aria-hidden="true">
+        <div class="sheet">
+          <small>Java Finance · Exemplo</small><b>Saldo do mês</b>
+          <span>Disponível hoje <strong>R$ 2.400</strong></span>
+          <span>Contas previstas <strong>− R$ 650</strong></span>
+          <span>Saldo projetado <strong>R$ 1.750</strong></span>
+        </div>
+      </div>
+    </article>
+    <article aria-labelledby="comunia-title">
+      <div class="project-info" id="comunia">
+        <small>02 / Atendimento e eventos · TCC</small>
+        <h3 id="comunia-title">ComunIA</h3>
+        <p>No meu TCC, desenvolvi um aplicativo para comunidades religiosas. Em vez de procurar mensagens antigas para saber se ainda há vagas, o membro consulta a agenda, faz a inscrição e tira dúvidas com um assistente.</p>
+        <p class="choice"><strong>Decisão técnica</strong>Para evitar que duas pessoas ocupem a última vaga, usei uma transação no PostgreSQL. A API bloqueia o registro do evento e confere a lotação antes de aceitar a inscrição.</p>
+        <div class="tags"><span>TypeScript</span><span>React Native Web</span><span>Node.js</span><span>PostgreSQL</span></div>
+        <div class="project-actions"><a class="source-link" href="https://github.com/PedroH135-ui/comunia" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a></div>
+      </div>
+      <div class="canvas community" aria-hidden="true">
+        <div class="sheet">
+          <small>ComunIA · Exemplo</small><b>Encontro de voluntários</b>
+          <span>Inscrições <strong>24 de 25</strong></span>
+          <div class="capacity"></div>
+          <span>Última vaga <i>Disponível</i></span>
+        </div>
+      </div>
+    </article>
+    <article aria-labelledby="grifa-title">
+      <div class="project-info" id="grifa">
+        <small>03 / Planejamento de estudos</small>
+        <h3 id="grifa-title">Grifa</h3>
+        <p>Criei o Grifa para quem tem uma apostila ou um edital extenso e precisa decidir por onde começar. A plataforma extrai tópicos do material e propõe um plano de estudos com revisões.</p>
+        <p class="choice"><strong>Decisão técnica</strong>Separei a extração da aprovação. O estudante confere os trechos de origem e escolhe o que entra na agenda. O planejamento básico também funciona sem uma chave de IA.</p>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>Prisma</span><span>PostgreSQL</span><span>Gemini</span><span>Groq</span></div>
+        <div class="project-actions"><button class="launch" data-project="study">Testar um plano <span>↗</span></button></div>
+      </div>
+      <div class="canvas study" aria-hidden="true">
+        <div class="sheet">
+          <small id="sessionPreview">Terça-feira · 30 min</small><b>Plano de estudos</b>
+          <span>○ &nbsp; Estruturas de dados</span><span>○ &nbsp; Revisar arrays</span>
+        </div>
+      </div>
+    </article>
+    <article aria-labelledby="oficio-title">
+      <div class="project-info" id="oficio">
+        <small>04 / Organização de candidaturas</small>
+        <h3 id="oficio-title">Ofício</h3>
+        <p>Desenvolvi um painel para acompanhar vagas de diferentes fontes, comparar requisitos e lembrar qual versão do currículo usei em cada candidatura.</p>
+        <p class="choice"><strong>Decisão técnica</strong>Salvo cada edição do currículo como uma nova versão. A comparação de termos roda no navegador e só envio trechos à IA com autorização. Assim, posso revisar sugestões sem perder o texto original.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>Groq</span></div>
+        <div class="project-actions"><button class="launch" data-project="jobs">Simular uma candidatura <span>↗</span></button></div>
+      </div>
+      <div class="canvas jobs" aria-hidden="true">
+        <div class="sheet">
+          <small>Painel de carreira</small><b>Minhas candidaturas</b>
+          <span>Desenvolvimento web <i id="jobPreview">Salva</i></span><span>Back-end Java <i>Entrevista</i></span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section id="tecnologias" class="strip">
+  <div>
+    <div class="label">Tecnologias</div>
+    <h2>Como trabalho<em>.</em></h2>
+    <p>Sou formado em Análise e Desenvolvimento de Sistemas pela Faculdade Projeção. Na sustentação, aprendi a começar pelo que a pessoa tentou fazer e seguir esse caminho no código.</p>
+    <p class="goal">Levo esse hábito para os meus projetos. No ComunIA, por exemplo, precisei pensar no que aconteceria se duas pessoas tentassem se inscrever ao mesmo tempo. No Grifa, em como o estudante poderia conferir uma sugestão da IA antes de mudar seu plano.</p>
+    <div class="tags skills" aria-label="Principais tecnologias">
+      <span>Java</span><span>Spring</span><span>SQL</span><span>Node.js</span>
+      <span>Angular</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>PostgreSQL</span><span>Git</span>
+    </div>
+  </div>
+  <div class="tech">
+    <details id="interfaces" open><summary>Interfaces web</summary><p>Uso Angular e React com TypeScript para criar componentes, organizar formulários e indicar o que está carregando, o que deu certo e o que precisa de atenção.</p></details>
+    <details id="apis"><summary>APIs e regras de negócio</summary><p>Desenvolvo APIs com Java e Spring ou Node.js. Ao investigar uma falha, comparo a requisição enviada pela interface com as regras que o servidor aplica e a resposta que ele devolve.</p></details>
+    <details id="dados"><summary>Bancos de dados</summary><p>Uso SQL para verificar os registros afetados por uma operação. Nos meus projetos com PostgreSQL, uso transações para manter os dados consistentes quando várias pessoas fazem alterações ao mesmo tempo.</p></details>
+    <details><summary>Qualidade e entrega</summary><p>Uso Git, GitHub e GitLab para organizar mudanças e revisões. Escrevo testes automatizados e acompanho as verificações de integração contínua. No Ofício, cobri um caso em que o envio de um currículo fica sem confirmação. Antes de permitir outra tentativa, o painel pede que a pessoa confira a pasta de enviados.</p></details>
+    <details><summary>IA aplicada ao desenvolvimento</summary><p>Uso o Codex para explorar alternativas de implementação, revisar alterações e levantar cenários de teste. Nos meus projetos pessoais, integro modelos de linguagem via Groq e Gemini. Confiro as sugestões com as regras da aplicação e os resultados dos testes.</p></details>
+  </div>
+</section>
+<section id="formacao" class="strip">
+  <div>
+    <div class="label">Formação</div>
+    <h2>Análise e Desenvolvimento de Sistemas<em>.</em></h2>
+    <p>Faculdade Projeção · Tecnólogo concluído<br>2 anos e 6 meses</p>
+    <p class="goal">Meu próximo passo é fazer uma pós-graduação em Inteligência Artificial.</p>
+  </div>
+  <div class="certs">
+    <small>FIAP · Nano Courses</small>
+    <h3>Certificados de participação</h3>
+    <div class="hours"><span aria-hidden="true">280</span><span class="skip">280</span> h <span class="hour-track" aria-hidden="true"></span></div>
+    <ul>
+      <li><div>Generative AI for Coding<time datetime="2026-09-18">Setembro de 2026</time></div><b>80 h</b></li>
+      <li><div>Inteligência Artificial e Computacional<time datetime="2026-09-11">Setembro de 2026</time></div><b>80 h</b></li>
+      <li><div>DevOps &amp; Agile Culture<time datetime="2026-08-28">Agosto de 2026</time></div><b>60 h</b></li>
+      <li><div>Chatbots<time datetime="2026-08-25">Agosto de 2026</time></div><b>60 h</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer id="contato" class="wrap">
+  <div class="label">Contato</div><h2>Vamos conversar<em>?</em></h2>
+  <div class="actions">
+    <a class="cta" href="https://www.linkedin.com/in/pedrohe135/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <a class="secondary" href="https://github.com/PedroH135-ui" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+    <a class="secondary" href="mailto:pedro135he@gmail.com">Enviar e-mail <span>↗</span></a>
+  </div>
+  <div class="wave"><svg viewBox="0 0 1200 205" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="currentColor">
+      <path opacity="0.27" d="M-5 60 C250 230 375 -60 600 85 S930 190 1205 35"/><path opacity="0.28" d="M-5 62 C250 225 375 -54 600 86 S930 183 1205 38"/><path opacity="0.30" d="M-5 64 C250 220 375 -48 600 87 S930 176 1205 41"/><path opacity="0.31" d="M-5 66 C250 215 375 -42 600 88 S930 169 1205 44"/><path opacity="0.33" d="M-5 68 C250 210 375 -36 600 89 S930 162 1205 47"/><path opacity="0.34" d="M-5 70 C250 205 375 -30 600 90 S930 155 1205 50"/><path opacity="0.35" d="M-5 72 C250 200 375 -24 600 91 S930 148 1205 53"/><path opacity="0.37" d="M-5 74 C250 195 375 -18 600 92 S930 141 1205 56"/><path opacity="0.38" d="M-5 76 C250 190 375 -12 600 93 S930 134 1205 59"/><path opacity="0.40" d="M-5 78 C250 185 375 -6 600 94 S930 127 1205 62"/><path opacity="0.41" d="M-5 80 C250 180 375 0 600 95 S930 120 1205 65"/><path opacity="0.42" d="M-5 82 C250 175 375 6 600 96 S930 113 1205 68"/><path opacity="0.44" d="M-5 84 C250 170 375 12 600 97 S930 106 1205 71"/><path opacity="0.45" d="M-5 86 C250 165 375 18 600 98 S930 99 1205 74"/><path opacity="0.47" d="M-5 88 C250 160 375 24 600 99 S930 92 1205 77"/><path opacity="0.48" d="M-5 90 C250 155 375 30 600 100 S930 85 1205 80"/><path opacity="0.49" d="M-5 92 C250 150 375 36 600 101 S930 78 1205 83"/><path opacity="0.51" d="M-5 94 C250 145 375 42 600 102 S930 71 1205 86"/><path opacity="0.52" d="M-5 96 C250 140 375 48 600 103 S930 64 1205 89"/><path opacity="0.54" d="M-5 98 C250 135 375 54 600 104 S930 57 1205 92"/><path opacity="0.55" d="M-5 100 C250 130 375 60 600 105 S930 50 1205 95"/><path opacity="0.56" d="M-5 102 C250 125 375 66 600 106 S930 43 1205 98"/><path opacity="0.58" d="M-5 104 C250 120 375 72 600 107 S930 36 1205 101"/><path opacity="0.59" d="M-5 106 C250 115 375 78 600 108 S930 29 1205 104"/><path opacity="0.61" d="M-5 108 C250 110 375 84 600 109 S930 22 1205 107"/><path opacity="0.62" d="M-5 110 C250 105 375 90 600 110 S930 15 1205 110"/><path opacity="0.63" d="M-5 112 C250 100 375 96 600 111 S930 8 1205 113"/><path opacity="0.65" d="M-5 114 C250 95 375 102 600 112 S930 1 1205 116"/><path opacity="0.66" d="M-5 116 C250 90 375 108 600 113 S930 -6 1205 119"/><path opacity="0.68" d="M-5 118 C250 85 375 114 600 114 S930 -13 1205 122"/><path opacity="0.69" d="M-5 120 C250 80 375 120 600 115 S930 -20 1205 125"/><path opacity="0.70" d="M-5 122 C250 75 375 126 600 116 S930 -27 1205 128"/><path opacity="0.72" d="M-5 124 C250 70 375 132 600 117 S930 -34 1205 131"/><path opacity="0.73" d="M-5 126 C250 65 375 138 600 118 S930 -41 1205 134"/><path opacity="0.75" d="M-5 128 C250 60 375 144 600 119 S930 -48 1205 137"/><path opacity="0.76" d="M-5 130 C250 55 375 150 600 120 S930 -55 1205 140"/><path opacity="0.77" d="M-5 132 C250 50 375 156 600 121 S930 -62 1205 143"/><path opacity="0.79" d="M-5 134 C250 45 375 162 600 122 S930 -69 1205 146"/>
+    </g></svg></div>
+  <div class="bottom"><a class="logo" href="#topo" aria-label="Pedro Henrique, início">PH<em>.</em></a><a href="#topo">Voltar ao início ↑</a></div>
+</footer>
+</div>
+<dialog aria-labelledby="dialogTitle">
+  <div class="modal">
+    <button class="close" aria-label="Fechar">×</button>
+    <small>Simulação local · Dados fictícios</small>
+    <h2 id="dialogTitle"></h2>
+    <div id="study">
+      <p>Escolha os assuntos para montar sua sessão de estudo.</p>
+      <label><input type="checkbox" value="20" checked> Estruturas de dados <span>20 min</span></label>
+      <label><input type="checkbox" value="10" checked> Revisar arrays <span>10 min</span></label>
+      <label><input type="checkbox" value="15"> Consultas SQL <span>15 min</span></label>
+      <output></output>
+      <button class="next">Adicionar à agenda</button>
+    </div>
+    <div id="jobs">
+      <p>Acompanhe uma vaga desde a seleção até a entrevista.</p>
+      <div class="record">Desenvolvimento web <b>Salva</b></div>
+      <output></output>
+      <button class="next">Marcar como enviada</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

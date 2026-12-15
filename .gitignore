@@ -1,0 +1,21 @@
+# Apenas o código e os recursos desta versão são públicos.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/style.css
+!/app.js
+!/preview.cjs
+!/build.cjs
+!/vercel.json
+!/assets/
+/assets/*
+!/assets/gsap.min.js
+!/assets/ScrollTrigger.min.js
+!/assets/inter.woff2
+!/assets/inter-license.txt
+!/output/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/Pedro-Henrique-Curriculo.pdf
