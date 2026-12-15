@@ -106,7 +106,9 @@ all('.stack a').forEach((link, i) => {
     link.classList.toggle('lit', on);
   }
   for (const target of [piece, link]) {
-    target.onpointerenter = () => light(true);
+    target.onpointerenter = event => {
+      if (event.pointerType !== 'touch') light(true);
+    };
     target.onpointerleave = () => light(false);
   }
   link.onfocus = () => light(true);
@@ -118,6 +120,7 @@ const header = get('header');
 const timeline = get('.timeline');
 const previousRole = get('.timeline article + article');
 const cards = all('.canvas');
+const sheets = cards.map(card => card.querySelector('.sheet'));
 const gallery = get('.projects');
 const descriptions = all('.project-info');
 const projectLinks = all('.project-nav a');
@@ -216,7 +219,13 @@ function trackReading() {
   panels?.forEach((rect, i) => {
     const travel = Math.min(space * .55, rect.height * (widthQuery.matches ? 1.75 : 1.1));
     const reveal = still ? 1 : smooth((bottom - rect.top) / travel);
-    cards[i].style.setProperty('--enter', 1 - reveal);
+    if (reveal !== rect.reveal) {
+      const t = 1 - reveal;
+      const tilt = cards[i].classList.contains('jobs') ? 9 : -9;
+      sheets[i].style.transform = t === 0 ? '' :
+        `translate3d(0,${48*t}%,0) rotate(${tilt*t}deg) scale(${1-.14*t})`;
+      rect.reveal = reveal;
+    }
   });
   const tide = still ? 1 : smooth((bottom - footer.top) / (footer.height + 35));
   if (layout.tide !== tide) {
@@ -237,7 +246,9 @@ function invalidateLayout() {
   queueReading();
 }
 addEventListener('scroll', queueReading, {passive:true});
-addEventListener('resize', invalidateLayout);
+// Mobile browser chrome can resize the viewport on every scroll frame.
+// Element size changes are handled by the observer below.
+addEventListener('resize', queueReading);
 addEventListener('pageshow', invalidateLayout);
 const sizeObserver = new ResizeObserver(invalidateLayout);
 [opening, ...sections].forEach(el => sizeObserver.observe(el));
@@ -388,29 +399,39 @@ function createOpening(mobile, top, space) {
     opening.classList.remove('scene-open','mobile-open');
     return;
   }
-  const hold = top + (space - object.offsetHeight) * (mobile ? .4 : .2);
+  const room = Math.max(0, space - object.offsetHeight);
+  const hold = top + room * (mobile ? .4 : .2);
   // A narrow illustration should not shorten the scroll needed to read the profile.
   const run = Math.round(mobile ? space * .94 : Math.min(space * .94, hero.offsetHeight));
-  opening.style.setProperty('--hero-top', hold + 'px');
-  opening.style.setProperty('--run', run + 'px');
   const offset = mobile ? intro.offsetHeight + 75 : 0;
+  // Use the natural approach and exit for part of the animation. Only the
+  // middle needs to be sticky, with enough clearance for the profile title.
+  const approach = mobile ? Math.max(0, Math.min(run * .22, room * .4, offset + top - hold)) : 0;
+  const exit = mobile ? Math.min(run * .24, room * .3) : 0;
+  opening.style.setProperty('--hero-top', hold + 'px');
+  opening.style.setProperty('--run', run - approach - exit + 'px');
   const tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{
-    trigger: opening, start: () => 'top ' + (mobile ? hold - offset : top) + 'px',
-    end: '+=' + run, scrub:mobile ? .42 : .22
+    trigger: opening, start: () => 'top ' + (mobile ? hold + approach - offset : top) + 'px',
+    end: '+=' + run, scrub:mobile ? .18 : .22
   }});
-  // Assemble the same three slabs, then unfold the application above them.
-  tl.fromTo(stack, {'--join':'0%'}, {'--join':'29%', duration:.47, ease:'power1.inOut'},0)
-    .to('.hint',{autoAlpha:0, y:-8, duration:.13},0)
+  // Move each label with its slab without changing layout or inherited styles.
+  const shift = stack.offsetHeight * .29;
+  for (const i of [0, 1]) {
+    const y = shift / (i + 1);
+    tl.to(get('.piece' + i), {y, duration:.47, ease:'power1.inOut'}, 0)
+      .to(layerLinks[i], {yPercent:-50, y, duration:.47, ease:'power1.inOut'}, 0);
+  }
+  tl.to('.hint',{autoAlpha:0, y:-8, duration:.13},0)
     .to('.stack a,.piece > path,.piece > circle,.guides',{autoAlpha:0,duration:.19},.19)
     .to('.diagram',{scale:.82, yPercent:8, transformOrigin:'50% 62%', duration:.43,ease:'power2.inOut'},.27)
     .fromTo('.connection',{scaleY:0,opacity:0},{scaleY:1,opacity:.9,duration:.18},.35)
     .fromTo('.built',{autoAlpha:0,rotationX:66,scale:.56,yPercent:55,transformPerspective:800},
       {autoAlpha:1,rotationX:0,scale:1,yPercent:0,duration:.35,ease:'power2.out'},.43)
     .from('.profile-title,.profile-row',{y:10,autoAlpha:0,stagger:.065,duration:.185},.62);
-  pieces.forEach((piece,i) => {
-    tl.fromTo(piece.querySelector('.edge'),{'--pass':0},{'--pass':1,duration:.24},(2-i)*.13);
-  });
   if (!mobile) {
+    pieces.forEach((piece,i) => {
+      tl.fromTo(piece.querySelector('.edge'),{'--pass':0},{'--pass':1,duration:.24},(2-i)*.13);
+    });
     // Keep this text locked to the page so fast scrolling never covers the next title.
     gsap.fromTo(intro,{y:0,autoAlpha:1},{y:-run*.46,autoAlpha:0,ease:'power1.in',
       scrollTrigger:{trigger:opening,start:'top '+top+'px',end:'+='+run*.46,scrub:true}});
@@ -421,11 +442,11 @@ function createOpening(mobile, top, space) {
     if (packed !== stack.classList.contains('packed')) stack.classList.toggle('packed',packed);
   });
   gsap.fromTo('.timeline article',{opacity:.66},{opacity:1,stagger:.42,ease:'none',
-    scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:mobile ? .36 : .18}});
+    scrollTrigger:{trigger:timeline,start:'top 88%',end:'bottom 85%',scrub:.18}});
 }
 
 function createSkills(mobile) {
-  const scrub = mobile ? .4 : .2;
+  const scrub = .2;
   gsap.from('.skills span',{opacity:.34,y:12,stagger:.1,ease:'none',
     scrollTrigger:{trigger:'.skills',start:'top 94%',end:mobile ? 'bottom 55%' : 'bottom 69%',scrub}});
   const count = {value:0};
@@ -451,6 +472,7 @@ function rebuild() {
   scenes?.revert();
   scenes = null;
   opening.classList.remove('scene-open','mobile-open');
+  stack.style.removeProperty('--join');
   stack.classList.remove('packed');
   gallery.classList.remove('tracking');
   meter.textContent = totalHours;
@@ -462,7 +484,7 @@ function rebuild() {
       createOpening(widthQuery.matches,top,space);
       if (!widthQuery.matches && space > 460) {
         gallery.classList.add('tracking');
-        cards.forEach(card => card.style.removeProperty('--enter'));
+        sheets.forEach(sheet => sheet.style.removeProperty('transform'));
       }
       createSkills(widthQuery.matches);
     });
