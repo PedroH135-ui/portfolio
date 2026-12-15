@@ -1,5 +1,7 @@
 # Pedro Henrique · Portfólio
 
+[Acessar o portfólio](https://pedrohe135.vercel.app)
+
 Minha experiência com sustentação de aplicações web, desenvolvimento full stack e projetos pessoais. Apresento as decisões técnicas por trás do Java Finance, ComunIA, Grifa e Ofício.
 
 ## Tecnologias
@@ -12,4 +14,6 @@ Com Node.js instalado, execute `node preview.cjs` e acesse [a prévia local](htt
 
 ## Publicação
 
-A Vercel executa `node build.cjs` e publica a pasta `dist`. Ao adicionar recursos, atualize as listas de arquivos em `.gitignore`, `preview.cjs` e `build.cjs`.
+A publicação é manual. Com a CLI da Vercel autenticada e o projeto `pedrohe135` vinculado, confira o destino com `vercel project inspect` e execute `vercel deploy --prod` na raiz do projeto.
+
+A Vercel executa `node build.cjs` e publica a pasta `dist`. Ao adicionar recursos, atualize as listas de arquivos em `.gitignore`, `.vercelignore`, `preview.cjs` e `build.cjs`.

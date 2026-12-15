@@ -1,6 +1,7 @@
 # Apenas o código e os recursos desta versão são públicos.
 /*
 !/.gitignore
+!/.vercelignore
 !/README.md
 !/index.html
 !/style.css
@@ -19,3 +20,6 @@
 !/output/pdf/
 /output/pdf/*
 !/output/pdf/Pedro-Henrique-Curriculo.pdf
+
+.vercel
+.env*
