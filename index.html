@@ -211,8 +211,12 @@
   <div class="projects">
     <article id="finance" aria-labelledby="finance-title">
       <div class="project-info">
+        <span class="project-trail" aria-hidden="true"></span>
         <small>01 / Finanças pessoais</small>
-        <h3 id="finance-title">Java Finance</h3>
+        <div class="project-title">
+          <h3 id="finance-title">Java Finance</h3>
+          <a class="source-link" href="https://github.com/PedroH135-ui/java-finance" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Java Finance no GitHub, abre em nova aba"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>Ver código <span aria-hidden="true">↗</span></a>
+        </div>
         <p>Criei um painel para separar o dinheiro disponível hoje do que já está comprometido com contas futuras. Ele reúne movimentações, orçamentos por categoria e previsões de saldo.</p>
       </div>
       <div class="canvas finance" role="group" aria-label="Simulação do Java Finance">
@@ -221,7 +225,7 @@
           <span>Simulação</span>
         </div>
         <div class="balances">
-          <div>Disponível hoje<b id="balance">R$ 2.400</b></div>
+          <div>Disponível hoje<b id="balance"><span aria-hidden="true">R$ 2.400</span><span class="balance-reader">R$ 2.400</span></b></div>
           <div>Saldo projetado<b>R$ 1.750</b></div>
         </div>
         <svg class="cash-chart" viewBox="0 0 440 104" preserveAspectRatio="none" aria-hidden="true">
@@ -251,22 +255,32 @@
       </div>
       <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Separei os lançamentos previstos dos efetivados. Uma despesa agendada aparece na projeção e só altera o saldo realizado quando é confirmada.</p>
-        <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Flyway</span></div>
+        <div class="tags">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#java"/></svg>Java 21</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#spring"/></svg>Spring Boot</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg>React</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#typescript"/></svg>TypeScript</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg>PostgreSQL</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M5 20V4h14M5 11h10M14 16h6m-3-3 3 3-3 3"/></svg>Flyway</span>
+        </div>
         <details class="implementation">
           <summary>Como funciona por dentro</summary>
-          <ol>
-            <li><b>Agendamento</b>O lançamento previsto entra no cálculo da projeção.</li>
-            <li><b>Confirmação</b>A despesa passa de prevista para efetivada.</li>
-            <li><b>Saldo</b>A projeção continua em R$ 1.750 porque o aluguel já estava no cálculo.</li>
+          <ol aria-label="Fluxo técnico do Java Finance">
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg></span><b>Agendamento</b><span class="flow-tool">React</span>O painel mostra o aluguel previsto sem descontá-lo do saldo de hoje.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#spring"/></svg></span><b>Confirmação</b><span class="flow-tool">Spring Boot</span>A API altera o estado do lançamento de previsto para efetivado.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg></span><b>Persistência</b><span class="flow-tool">PostgreSQL</span>O pagamento fica registrado uma só vez. A projeção continua em R$ 1.750.</li>
           </ol>
         </details>
-        <a class="source-link" href="https://github.com/PedroH135-ui/java-finance" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a>
       </div>
     </article>
     <article id="comunia" aria-labelledby="comunia-title">
       <div class="project-info">
+        <span class="project-trail" aria-hidden="true"></span>
         <small>02 / Atendimento e eventos · TCC</small>
-        <h3 id="comunia-title">ComunIA</h3>
+        <div class="project-title">
+          <h3 id="comunia-title">ComunIA</h3>
+          <a class="source-link" href="https://github.com/PedroH135-ui/comunia" target="_blank" rel="noopener noreferrer" aria-label="Ver código de ComunIA no GitHub, abre em nova aba"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>Ver código <span aria-hidden="true">↗</span></a>
+        </div>
         <p>No meu TCC, desenvolvi um aplicativo para comunidades religiosas. Em vez de procurar mensagens antigas para saber se ainda há vagas, o membro consulta a agenda, faz a inscrição e tira dúvidas com um assistente.</p>
       </div>
       <div class="canvas community" role="group" aria-label="Simulação do ComunIA">
@@ -286,10 +300,10 @@
             <g fill="#ffeaff"><path d="M101 29q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6M250 17q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5M410 45q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
               <circle cx="30" cy="23" r="1.5"/><circle cx="180" cy="34" r="1.5"/><circle cx="274" cy="52" r="1.2"/><circle cx="450" cy="26" r="1.6"/></g>
             <g class="event-sun"><circle cx="343" cy="82" r="54" fill="#fff4dd" opacity=".11"/><circle cx="343" cy="82" r="39" fill="url(#sunset)"/></g>
-            <path d="M0 75 68 42l58 34 58-14 66 26 47-12 61 23 78-43 74 23V155H0" fill="#604598" opacity=".7"/>
+            <path class="ridges" d="M0 75 68 42l58 34 58-14 66 26 47-12 61 23 78-43 74 23V155H0" fill="#604598" opacity=".7"/>
             <path d="M0 62Q76 55 167 91T320 108Q372 94 439 74T510 74V155H0" fill="#493280"/>
             <path d="M0 138Q147 72 261 114T510 113V155H0" fill="#372967"/>
-            <g fill="#211c49"><use href="#grove" transform="translate(2 42) scale(2)"/><use href="#grove" x="64" y="77"/><use href="#grove" x="105" y="90"/><use href="#grove" x="391" y="79"/><use href="#grove" transform="translate(443 36) scale(2.1)"/>
+            <g class="trees" fill="#211c49"><use href="#grove" transform="translate(2 42) scale(2)"/><use href="#grove" x="64" y="77"/><use href="#grove" x="105" y="90"/><use href="#grove" x="391" y="79"/><use href="#grove" transform="translate(443 36) scale(2.1)"/>
               <path d="M0 86Q154 118 228 141Q398 117 510 71V155H0Z"/></g>
             <path d="m224 140 27-45 30 40Z" fill="#ffcd88"/><path d="m251 95 37-2 29 36-36 6Z" fill="#e6877c"/><path d="m238 137 13-31 13 30Z" fill="#6a3564"/>
           </svg>
@@ -303,22 +317,30 @@
       </div>
       <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Para evitar que duas pessoas ocupem a última vaga, usei uma transação no PostgreSQL. A API bloqueia o registro do evento e confere a lotação antes de aceitar a inscrição.</p>
-        <div class="tags"><span>TypeScript</span><span>React Native Web</span><span>Node.js</span><span>PostgreSQL</span></div>
+        <div class="tags">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#typescript"/></svg>TypeScript</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg>React Native Web</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#nodejs"/></svg>Node.js</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg>PostgreSQL</span>
+        </div>
         <details class="implementation">
           <summary>Como funciona por dentro</summary>
-          <ol>
-            <li><b>Inscrição</b>A API inicia uma transação no PostgreSQL.</li>
-            <li><b>Conferência</b>Com o registro do evento bloqueado, a API confere se ainda há vagas.</li>
-            <li><b>Confirmação</b>Depois da última inscrição, a próxima tentativa encontra o evento lotado.</li>
+          <ol aria-label="Fluxo técnico do ComunIA">
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg></span><b>Inscrição</b><span class="flow-tool">React Native Web</span>O participante escolhe o evento e solicita a última vaga.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#nodejs"/></svg></span><b>Validação</b><span class="flow-tool">Node.js</span>A API inicia uma transação e confere a lotação com o registro bloqueado.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg></span><b>Reserva</b><span class="flow-tool">PostgreSQL</span>Quando a transação termina, o próximo pedido já encontra o evento lotado.</li>
           </ol>
         </details>
-        <a class="source-link" href="https://github.com/PedroH135-ui/comunia" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a>
       </div>
     </article>
     <article id="grifa" aria-labelledby="grifa-title">
       <div class="project-info">
+        <span class="project-trail" aria-hidden="true"></span>
         <small>03 / Planejamento de estudos</small>
-        <h3 id="grifa-title">Grifa</h3>
+        <div class="project-title">
+          <h3 id="grifa-title">Grifa</h3>
+          <span class="private-code"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Código privado</span>
+        </div>
         <p>Criei o Grifa para quem tem uma apostila ou um edital extenso e precisa decidir por onde começar. A plataforma extrai tópicos do material e propõe um plano de estudos com revisões.</p>
       </div>
       <div class="canvas study" role="group" aria-label="Simulação do Grifa">
@@ -330,37 +352,54 @@
           <g stroke="#342711" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
             <path d="M8 40q26-8 54 7 19-16 50-20l8 44q-32-2-54 13-26-11-60-4Z" fill="#f7bc36"/>
             <path d="M14 31q30-7 46 9 18-17 46-20l8 45Q86 64 65 78 42 65 12 73Z" fill="#fffdf3"/>
-            <path d="m60 40 5 38M24 43q15-3 26 3m-26 6q15-3 27 3m-27 6q15-3 24 2m24-20q14-10 26-10M73 52q14-10 26-10M74 61q10-8 23-10M49 23 43 13m17 7 2-15m10 16 7-10" fill="none"/>
+            <path d="m60 40 5 38M24 43q15-3 26 3m-26 6q15-3 27 3m-27 6q15-3 24 2m24-20q14-10 26-10M73 52q14-10 26-10M74 61q10-8 23-10" fill="none"/>
+            <path class="book-rays" d="M49 23 43 13m17 7 2-15m10 16 7-10" fill="none"/>
             <path d="M87 27v25l6-7 6 3-3-26Z" fill="#ffbd25"/>
           </g>
         </svg>
         <h4>Plano de estudos</h4>
         <div class="study-time">Terça-feira · 16h</div>
-        <div class="topics">
-          <label><input type="checkbox" value="20" checked><span>Estruturas de dados</span><b>20 min</b></label>
-          <label><input type="checkbox" value="10" checked><span>Revisar arrays</span><b>10 min</b></label>
-          <label><input type="checkbox" value="15"><span>Consultas SQL</span><b>15 min</b></label>
+        <div class="study-body">
+          <div class="topics">
+            <label><input type="checkbox" value="20" checked><span>Estruturas de dados</span><b>20 min</b></label>
+            <label><input type="checkbox" value="10" checked><span>Revisar arrays</span><b>10 min</b></label>
+            <label><input type="checkbox" value="15"><span>Consultas SQL</span><b>15 min</b></label>
+          </div>
+          <ol class="study-agenda" hidden aria-label="Horários da sessão"></ol>
         </div>
         <output>2 tópicos selecionados · 30 min</output>
         <button class="try" type="button">Adicionar à agenda</button>
       </div>
       <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Separei a extração da aprovação. O estudante confere os trechos de origem e escolhe o que entra na agenda. O planejamento básico também funciona sem uma chave de IA.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>Prisma</span><span>PostgreSQL</span><span>Gemini</span><span>Groq</span></div>
+        <div class="tags">
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M21 12a9 9 0 1 0-5 8M8 16V8l11 12M16 8v5"/></svg>Next.js</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#typescript"/></svg>TypeScript</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#python"/></svg>Python</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>FastAPI</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M12 2 3 16l4 6 14-4Zm0 0L7 22"/></svg>Prisma</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg>PostgreSQL</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#gemini"/></svg>Gemini</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#groq"/></svg>Groq</span>
+        </div>
         <details class="implementation">
           <summary>Como funciona por dentro</summary>
-          <ol>
-            <li><b>Leitura</b>A plataforma extrai os tópicos do material e mantém a referência ao trecho de origem.</li>
-            <li><b>Revisão</b>O estudante aprova os temas que quer estudar.</li>
-            <li><b>Agenda</b>Apenas os temas escolhidos entram no plano de estudos.</li>
+          <ol aria-label="Fluxo técnico do Grifa">
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg></span><b>Extração</b>A plataforma separa os tópicos e mantém a referência ao texto original.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M21 12a9 9 0 1 0-5 8M8 16V8l11 12M16 8v5"/></svg></span><b>Revisão</b>O estudante confere os trechos e escolhe os temas que quer estudar.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></svg></span><b>Agenda</b>O plano reúne só os temas aprovados e distribui as revisões.</li>
           </ol>
         </details>
       </div>
     </article>
     <article id="oficio" aria-labelledby="oficio-title">
       <div class="project-info">
+        <span class="project-trail" aria-hidden="true"></span>
         <small>04 / Organização de candidaturas</small>
-        <h3 id="oficio-title">Ofício</h3>
+        <div class="project-title">
+          <h3 id="oficio-title">Ofício</h3>
+          <span class="private-code"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Código privado</span>
+        </div>
         <p>Desenvolvi um painel para acompanhar vagas de diferentes fontes, comparar requisitos e lembrar qual versão do currículo usei em cada candidatura.</p>
       </div>
       <div class="canvas jobs" role="group" aria-label="Simulação do Ofício">
@@ -390,18 +429,27 @@
         <ol class="job-track">
           <li aria-current="step">Salva</li><li>Enviada</li><li>Entrevista</li>
         </ol>
-        <output>Vaga salva para avaliar depois.</output>
+        <output><span class="interview-icon" hidden><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></svg></span><span class="job-message">Vaga salva para avaliar depois.</span></output>
         <button class="try" type="button">Marcar como enviada</button>
       </div>
       <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Salvo cada edição do currículo como uma nova versão. A comparação de termos roda no navegador e só envio trechos à IA com autorização. Assim, posso revisar sugestões sem perder o texto original.</p>
-        <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>Groq</span></div>
+        <div class="tags">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#python"/></svg>Python</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M13 2 4 14h7l-1 8 10-13h-8Z"/></svg>FastAPI</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg>React</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#typescript"/></svg>TypeScript</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6Zm0 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg>SQL</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 20C4 10 9 4 21 3c0 10-6 16-15 15m-3 3 12-12m-5 5v-4m0 4h4"/></svg>SQLite</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg>PostgreSQL</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#groq"/></svg>Groq</span>
+        </div>
         <details class="implementation">
           <summary>Como funciona por dentro</summary>
-          <ol>
-            <li><b>Edição</b>Cada alteração gera uma nova versão do currículo.</li>
-            <li><b>Comparação</b>O navegador compara os termos da vaga com o texto da versão escolhida.</li>
-            <li><b>Candidatura</b>O histórico indica qual versão foi usada em cada candidatura.</li>
+          <ol aria-label="Fluxo técnico do Ofício">
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M5 3h9l5 5v13H5Zm9 0v6h5M9 13h6m-6 4h4"/></svg></span><b>Versão</b>Cada edição gera uma nova versão do currículo.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M2 4h20v16H2Zm0 5h20M6 6.5h.5m3 0h.5M8 14l3 2 5-4"/></svg></span><b>Comparação</b>O navegador compara o currículo com os requisitos da vaga.</li>
+            <li><span class="flow-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" class="glyph"><path d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6Zm0 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg></span><b>Histórico</b>A candidatura mantém a referência à versão usada no envio.</li>
           </ol>
         </details>
       </div>

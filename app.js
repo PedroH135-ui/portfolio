@@ -272,8 +272,7 @@ const header = get('header');
 const timeline = get('.timeline');
 const previousRole = get('.timeline article + article');
 const cards = all('.canvas');
-const illustrations = cards.map(card => card.querySelector('.chart-ink, .event-sun, .book, .resume'));
-const descriptions = all('.project-info');
+const trails = all('.project-trail');
 const projectLinks = all('.project-nav a');
 let currentProject = -1;
 const clamp = n => Math.min(1, Math.max(0, n));
@@ -377,10 +376,14 @@ function measurePage() {
   layout = {
     start:header.offsetHeight, rail, distance, height:document.documentElement.scrollHeight,
     fold:{from, to:Math.max(from + 310 * unit, to), unit, mobile},
-    chapters:descriptions.map(bounds),
+    chapters:trails.map(el => bounds(el).top),
     panels:cards.map(bounds),
     sections:sections.map(bounds)
   };
+  trails.forEach((el, i) => {
+    const next = layout.chapters[i + 1];
+    if (next) el.style.height = (next - layout.chapters[i]) + 'px';
+  });
   configureFold();
   route.style.height = distance + 'px';
 }
@@ -402,9 +405,20 @@ function trackReading() {
   }
   const line = y + start + space * .46;
   let selected = 0;
-  layout.chapters.forEach((row,i) => { if (row.top <= line) selected = i; });
+  layout.chapters.forEach((top,i) => {
+    if (top <= line) selected = i;
+    const next = layout.chapters[i + 1];
+    if (!next) return;
+    const fill = still ? 1 : clamp((line - top) / (next - top));
+    if (fill !== panels[i].fill) {
+      trails[i].style.setProperty('--fill', fill);
+      panels[i].fill = fill;
+    }
+  });
   if (selected !== currentProject) {
     projectLinks[currentProject]?.removeAttribute('aria-current');
+    trails[currentProject]?.classList.remove('active');
+    trails[selected].classList.add('active');
     currentProject = selected;
     projectLinks[selected].setAttribute('aria-current','location');
   }
@@ -413,10 +427,7 @@ function trackReading() {
     const travel = Math.min(space * .55, rect.height * .75);
     const reveal = still ? 1 : smooth((bottom - rect.top) / travel);
     if (rect.reveal === reveal) return;
-    const t = 1 - reveal;
-    illustrations[i].style.transform = !t ? '' : i === 0
-      ? 'scaleX(' + (.3 + .7 * reveal) + ')'
-      : 'translateY(' + (t * 36) + 'px) rotate(' + (t * -6) + 'deg)';
+    cards[i].style.setProperty('--reveal',reveal);
     rect.reveal = reveal;
   });
   const focus = y + start + Math.min(140,space * .2);
@@ -473,15 +484,32 @@ introduceStack();
 // Local, reversible examples. Only the current tab holds the simulated state.
 const finance = get('.finance');
 const community = get('.community');
+// Keep intermediate values out of the accessibility tree.
+const amount = get('#balance span');
+const reais = new Intl.NumberFormat('pt-BR');
+let balanceFrame;
+let shown = 2400;
+function changeBalance(target) {
+  cancelAnimationFrame(balanceFrame);
+  get('.balance-reader').textContent = 'R$ ' + reais.format(target);
+  const initial = shown;
+  const start = performance.now();
+  function draw(now) {
+    const progress = reduced.matches ? 1 : smooth((now - start) / 450);
+    shown = Math.round(initial + (target - initial) * progress);
+    amount.textContent = 'R$ ' + reais.format(shown);
+    if (progress < 1) balanceFrame = requestAnimationFrame(draw);
+  }
+  draw(start);
+}
 get('.finance .try').onclick = event => {
   const paid = finance.classList.toggle('done');
-  get('#balance').textContent = paid ? 'R$ 1.750' : 'R$ 2.400';
+  changeBalance(paid ? 1750 : 2400);
   get('#bill-state').textContent = paid ? 'Pago' : 'Agendado';
   get('.finance output').textContent = paid
     ? 'Aluguel pago. A projeção continua em R$ 1.750.'
     : 'O aluguel já entra na projeção do mês.';
   event.currentTarget.textContent = paid ? 'Desfazer pagamento' : 'Confirmar pagamento';
-  confirmValue(get('#balance'), paid ? -1 : 1);
 };
 get('.community .try').onclick = event => {
   const booked = community.classList.toggle('done');
@@ -497,16 +525,36 @@ get('.community .try').onclick = event => {
 const topics = all('.topics input');
 const schedule = get('.study .try');
 const session = get('.study output');
+const agenda = get('.study-agenda');
+const sessionTitle = get('.study h4');
+function studyPlan(selection) {
+  let offset = 0;
+  const rows = selection.map(topic => {
+    const row = document.createElement('li');
+    const time = document.createElement('b');
+    time.textContent = '16h' + String(offset).padStart(2,'0');
+    row.append(time, topic.nextElementSibling.textContent);
+    offset += Number(topic.value);
+    return row;
+  });
+  agenda.replaceChildren(...rows);
+  rows.forEach((row,i) => {
+    play(row,[{opacity:.3,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],340,{delay:70*i,fill:'backwards'});
+  });
+}
 let saved = false;
 function plan() {
   const selection = topics.filter(topic => topic.checked);
   const minutes = selection.reduce((total, topic) => total + Number(topic.value), 0);
   schedule.disabled = !minutes;
   schedule.textContent = saved ? 'Editar sessão' : 'Adicionar à agenda';
-  topics.forEach(topic => topic.disabled = saved);
+  agenda.hidden = !saved;
+  sessionTitle.textContent = saved ? 'Sessão agendada' : 'Plano de estudos';
+  if (saved) studyPlan(selection);
   const count = selection.length === 1 ? '1 tópico selecionado' : selection.length + ' tópicos selecionados';
   session.textContent = !minutes ? 'Escolha pelo menos um assunto.' :
-    (saved ? 'Agendado para terça às 16h' : count) + ' · ' + minutes + ' min';
+    (saved ? 'Sessão de ' + minutes + ' min · até 16h' + String(minutes).padStart(2,'0')
+      : count + ' · ' + minutes + ' min');
 }
 topics.forEach(topic => topic.onchange = plan);
 schedule.onclick = () => {
@@ -527,7 +575,8 @@ get('.jobs .try').onclick = event => {
   stages[job].removeAttribute('aria-current');
   job = (job + 1) % jobSteps.length;
   stages[job].setAttribute('aria-current','step');
-  get('.jobs output').textContent = jobSteps[job][0];
+  get('.interview-icon').hidden = job !== 2;
+  get('.job-message').textContent = jobSteps[job][0];
   event.currentTarget.textContent = jobSteps[job][1];
   confirmValue(get('.jobs output'), job ? 1 : -1);
 };
