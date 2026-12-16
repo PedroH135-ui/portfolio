@@ -3,7 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.svg':'image/svg+xml','.pdf':'application/pdf'};
-const files = new Set(['index.html','style.css','app.js','assets/gsap.min.js','assets/ScrollTrigger.min.js','assets/inter.woff2','output/pdf/Pedro-Henrique-Curriculo.pdf']);
+const files = new Set(['index.html','style.css','app.js','assets/gsap.min.js','assets/ScrollTrigger.min.js','assets/inter.woff2','assets/tools.svg','output/pdf/Pedro-Henrique-Curriculo.pdf']);
 const server = http.createServer((req,res) => {
   const file = req.url.split('?')[0].slice(1) || 'index.html';
   if (req.headers.host !== '127.0.0.1:'+server.address().port || !files.has(file)) {

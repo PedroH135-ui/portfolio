@@ -625,8 +625,11 @@ function createSectionEntrances() {
 
 function createSkills(mobile) {
   const scrub = .2;
-  gsap.from('.skills span',{opacity:.34,y:12,stagger:.1,ease:'none',
-    scrollTrigger:{trigger:'.skills',start:'top 94%',end:mobile ? 'bottom 55%' : 'bottom 69%',scrub}});
+  // Each connector fills as the next step enters the reading area.
+  all('.process li:not(:last-child)').forEach(item => {
+    gsap.fromTo(item,{'--reach':0},{'--reach':1,ease:'none',
+      scrollTrigger:{trigger:item,start:'top 68%',end:'bottom 68%',scrub:true}});
+  });
   const count = {value:0};
   const line = get('.hour-track');
   meter.textContent = '0';

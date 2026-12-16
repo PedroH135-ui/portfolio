@@ -187,13 +187,13 @@
       <small>Dezembro de 2026 — Atual</small>
       <h3>Sustentação no setor público</h3>
       <p>Na equipe de sustentação, transformo relatos de usuários em cenários que consigo reproduzir. Comparo o que a tela exibe com a resposta da API e uso SQL para conferir o que foi gravado.</p>
-      <p>Depois da correção, repito o cenário original, verifico os fluxos relacionados e registro evidências para a equipe validar a entrega.</p>
+      <p>Hoje uso o <strong>GitLab</strong> para enviar correções à revisão da equipe. Repito o cenário original, verifico os fluxos relacionados e registro evidências para a validação.</p>
     </article>
     <article>
       <small>Junho de 2026 — Projetos anteriores</small>
       <h3>Manutenção e evolução de aplicações web</h3>
       <p>Comecei na R5 atendendo diferentes projetos web. Implementei melhorias em interfaces e APIs e corrigi erros em fluxos já utilizados. Em uma validação de formulário, por exemplo, confiro se a tela e o servidor tratam a mesma entrada de forma consistente.</p>
-      <p>Acompanhei as mudanças desde a revisão do código no Git até as verificações de integração contínua e os testes em homologação.</p>
+      <p>Usei o <strong>Azure DevOps</strong> para acompanhar demandas, revisar código e conferir os resultados dos pipelines. Também participei dos testes em homologação.</p>
     </article>
   </div>
 </section>
@@ -201,6 +201,7 @@
 <section id="projetos" class="wide exhibit">
   <div class="label">Projetos pessoais</div>
   <h2>O que construo por conta própria<em>.</em></h2>
+  <p class="project-tools">Uso o <strong>GitHub</strong> para versionar meus projetos pessoais e a <strong>Vercel</strong> para publicar aplicações web, incluindo este portfólio.</p>
   <div class="project-nav" role="group" aria-label="Ir para um projeto">
     <a href="#finance"><span>01</span> Java Finance</a>
     <a href="#comunia"><span>02</span> ComunIA</a>
@@ -278,23 +279,120 @@
     </article>
   </div>
 </section>
-<section id="tecnologias" class="strip">
-  <div>
+<section id="tecnologias" class="wide toolkit">
+  <div class="tool-intro">
     <div class="label">Tecnologias</div>
     <h2>Como trabalho<em>.</em></h2>
-    <p>Sou formado em Análise e Desenvolvimento de Sistemas pela Faculdade Projeção. Na sustentação, aprendi a começar pelo que a pessoa tentou fazer e seguir esse caminho no código.</p>
-    <p class="goal">Levo esse hábito para os meus projetos. No ComunIA, por exemplo, precisei pensar no que aconteceria se duas pessoas tentassem se inscrever ao mesmo tempo. No Grifa, em como o estudante poderia conferir uma sugestão da IA antes de mudar seu plano.</p>
-    <div class="tags skills" aria-label="Principais tecnologias">
-      <span>Java</span><span>Spring</span><span>SQL</span><span>Node.js</span>
-      <span>Angular</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>PostgreSQL</span><span>Git</span>
-    </div>
+    <p>Na sustentação, uso o <strong>GitLab</strong> todos os dias para compartilhar correções e discutir com a equipe o que precisa mudar no código.</p>
   </div>
   <div class="tech">
-    <details id="interfaces" open><summary>Interfaces web</summary><p>Uso Angular e React com TypeScript para criar componentes, organizar formulários e indicar o que está carregando, o que deu certo e o que precisa de atenção.</p></details>
-    <details id="apis"><summary>APIs e regras de negócio</summary><p>Desenvolvo APIs com Java e Spring ou Node.js. Ao investigar uma falha, comparo a requisição enviada pela interface com as regras que o servidor aplica e a resposta que ele devolve.</p></details>
-    <details id="dados"><summary>Bancos de dados</summary><p>Uso SQL para verificar os registros afetados por uma operação. Nos meus projetos com PostgreSQL, uso transações para manter os dados consistentes quando várias pessoas fazem alterações ao mesmo tempo.</p></details>
-    <details><summary>Qualidade e entrega</summary><p>Uso Git, GitHub e GitLab para organizar mudanças e revisões. Escrevo testes automatizados e acompanho as verificações de integração contínua. No Ofício, cobri um caso em que o envio de um currículo fica sem confirmação. Antes de permitir outra tentativa, o painel pede que a pessoa confira a pasta de enviados.</p></details>
-    <details><summary>IA aplicada ao desenvolvimento</summary><p>Uso o Codex para explorar alternativas de implementação, revisar alterações e levantar cenários de teste. Nos meus projetos pessoais, integro modelos de linguagem via Groq e Gemini. Confiro as sugestões com as regras da aplicação e os resultados dos testes.</p></details>
+    <details id="versionamento" open>
+      <summary>
+        <span>Versionamento e revisão</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#gitlab"/></svg>GitLab</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#git"/></svg>Git</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#github-mark"/></svg>GitHub</span>
+        </span>
+      </summary>
+      <p>No GitLab, abro um <i>merge request</i> com a descrição do problema, a correção e os testes que fiz. No GitHub, mantenho o código de projetos pessoais como Java Finance e ComunIA.</p>
+    </details>
+    <details id="entrega">
+      <summary>
+        <span>Planejamento e entrega</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#azuredevops"/></svg>Azure DevOps</span>
+          <span><svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12C6 2 1 7 1 12s5 10 11 0 11-5 11 0-5 10-11 0Z"/></svg>CI/CD</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#vercel"/></svg>Vercel</span>
+        </span>
+      </summary>
+      <p>Em projetos anteriores, usei o Azure DevOps para acompanhar demandas, revisar código e verificar o andamento dos pipelines. Nos meus projetos pessoais, uso a Vercel para publicar aplicações como este portfólio.</p>
+    </details>
+    <details id="interfaces">
+      <summary>
+        <span>Front-end</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#angular"/></svg>Angular</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#react"/></svg>React</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#typescript"/></svg>TypeScript</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#javascript"/></svg>JavaScript</span>
+        </span>
+      </summary>
+      <p>Uso Angular e React com TypeScript para criar componentes e organizar formulários. Na tela, indico quando o envio está em andamento, se foi concluído e o que precisa de correção.</p>
+    </details>
+    <details id="apis">
+      <summary>
+        <span>Back-end e APIs</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#java"/></svg>Java</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#spring"/></svg>Spring Boot</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#nodejs"/></svg>Node.js</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#python"/></svg>Python</span>
+        </span>
+      </summary>
+      <p>Desenvolvo APIs com Java e Spring Boot, Node.js ou Python. No Java Finance, separei lançamentos previstos dos efetivados para que uma despesa agendada não altere o saldo antes da confirmação.</p>
+    </details>
+    <details id="dados">
+      <summary>
+        <span>Bancos de dados</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#postgresql"/></svg>PostgreSQL</span>
+          <span><svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6Zm0 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"/></svg>SQL</span>
+        </span>
+      </summary>
+      <p>Uso SQL para conferir os registros afetados por uma operação. No ComunIA, usei uma transação no PostgreSQL para impedir que duas pessoas reservassem a última vaga do mesmo evento.</p>
+    </details>
+    <details id="qualidade">
+      <summary>
+        <span>Qualidade e testes</span>
+        <span class="tool-list">
+          <span><svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-4 10 3 3 5-6"/></svg>Testes automatizados</span>
+          <span><svg class="outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6 5V4a1 1 0 0 1 1-1Zm5 4-3 3 3 3m6-6 3 3-3 3"/></svg>Revisão de código</span>
+        </span>
+      </summary>
+      <p>No Ofício, testei o que acontece quando o envio de um currículo fica sem confirmação. Antes de permitir outra tentativa, o painel pede que a pessoa confira a pasta de enviados.</p>
+    </details>
+    <details id="ia">
+      <summary>
+        <span>IA aplicada ao desenvolvimento</span>
+        <span class="tool-list">
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#codex"/></svg>Codex</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#gemini"/></svg>Gemini</span>
+          <span><svg aria-hidden="true"><use href="assets/tools.svg#groq"/></svg>Groq</span>
+        </span>
+      </summary>
+      <p>Uso o Codex para comparar soluções, revisar alterações e levantar cenários de teste. No Grifa, integrei Gemini e Groq na análise de materiais de estudo. O estudante revisa os tópicos sugeridos antes de montar a agenda.</p>
+    </details>
+  </div>
+  <div class="process">
+    <h3>Da demanda à entrega</h3>
+    <ol>
+      <li>
+        <span class="milestone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14Zm5 12 6 6"/></svg></span>
+        <h4>Entender a demanda</h4>
+        <p>Reproduzo o problema e comparo o que a pessoa esperava com o resultado na tela.</p>
+      </li>
+      <li>
+        <span class="milestone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg></span>
+        <h4>Localizar a causa</h4>
+        <p>Sigo o caminho da requisição, da interface à API, e confiro os dados com SQL.</p>
+      </li>
+      <li>
+        <span class="milestone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8m0-8a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5Zm0 13a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5Zm12-13a2.5 2.5 0 1 1 0-5 2.5 2.5 0 1 1 0 5Zm0 0c0 7-12 3-12 8"/></svg></span>
+        <h4>Preparar a correção</h4>
+        <p>Organizo as alterações em uma branch no Git e descrevo a solução no GitLab.</p>
+      </li>
+      <li>
+        <span class="milestone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Zm-4 10 3 3 5-6"/></svg></span>
+        <h4>Testar e revisar</h4>
+        <p>Repito o cenário, escrevo testes de regressão e acompanho a revisão com a equipe.</p>
+      </li>
+      <li>
+        <span class="milestone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Zm-9 5v9l9 5 9-5V8m-9 5v9M7 6l9 5"/></svg></span>
+        <h4>Validar a entrega</h4>
+        <p>Verifico o resultado do pipeline e registro evidências para a homologação.</p>
+      </li>
+    </ol>
   </div>
 </section>
 <section id="formacao" class="strip">

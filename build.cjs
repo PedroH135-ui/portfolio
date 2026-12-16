@@ -10,6 +10,7 @@ const files = [
   'assets/ScrollTrigger.min.js',
   'assets/inter.woff2',
   'assets/inter-license.txt',
+  'assets/tools.svg',
   'output/pdf/Pedro-Henrique-Curriculo.pdf',
 ];
 
