@@ -209,72 +209,201 @@
     <a href="#oficio"><span>04</span> Ofício</a>
   </div>
   <div class="projects">
-    <article aria-labelledby="finance-title">
-      <div class="project-info" id="finance">
+    <article id="finance" aria-labelledby="finance-title">
+      <div class="project-info">
         <small>01 / Finanças pessoais</small>
         <h3 id="finance-title">Java Finance</h3>
         <p>Criei um painel para separar o dinheiro disponível hoje do que já está comprometido com contas futuras. Ele reúne movimentações, orçamentos por categoria e previsões de saldo.</p>
+      </div>
+      <div class="canvas finance" role="group" aria-label="Simulação do Java Finance">
+        <div class="demo-head">
+          <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5m7 5V9m7 11V3" stroke-width="4"/></svg>Java Finance</b>
+          <span>Simulação</span>
+        </div>
+        <div class="balances">
+          <div>Disponível hoje<b id="balance">R$ 2.400</b></div>
+          <div>Saldo projetado<b>R$ 1.750</b></div>
+        </div>
+        <svg class="cash-chart" viewBox="0 0 440 104" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cashFade" x2="0" y2="1">
+              <stop stop-color="#41e6bd" stop-opacity=".42"/><stop offset="1" stop-color="#41e6bd" stop-opacity="0"/>
+            </linearGradient>
+            <path id="balanceLine" d="M0 84 31 65 62 71 102 46 125 53 155 34 179 39 210 18 250 18"/>
+            <path id="forecast" d="M250 18H315Q322 18 326 24L350 60Q354 66 361 66H438"/>
+          </defs>
+          <path d="M0 18H440M0 42H440M0 66H440M0 90H440" stroke="#a8e4ee26" stroke-dasharray="3 5"/>
+          <g class="chart-ink">
+            <path d="M0 84 31 65 62 71 102 46 125 53 155 34 179 39 210 18 250 18V104H0Z" fill="url(#cashFade)"/>
+            <path class="forecast-fill" d="M250 18H315Q322 18 326 24L350 60Q354 66 361 66H440V104H250Z" fill="url(#cashFade)"/>
+            <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+              <use href="#balanceLine"/><use class="future" href="#forecast"/>
+            </g>
+            <g class="balance-dot" fill="currentColor"><circle r="13" opacity=".17"/><circle r="5" stroke="#0d2835" stroke-width="2"/></g>
+          </g>
+        </svg>
+        <div class="bill">
+          <svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H3ZM9 20v-7h6v7"/></svg>
+          <div>Aluguel<span id="bill-state">Agendado</span></div><b>− R$ 650</b>
+        </div>
+        <output>O aluguel já entra na projeção do mês.</output>
+        <button class="try" type="button">Confirmar pagamento</button>
+      </div>
+      <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Separei os lançamentos previstos dos efetivados. Uma despesa agendada aparece na projeção e só altera o saldo realizado quando é confirmada.</p>
         <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Flyway</span></div>
-        <div class="project-actions"><a class="source-link" href="https://github.com/PedroH135-ui/java-finance" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a></div>
-      </div>
-      <div class="canvas finance" aria-hidden="true">
-        <div class="sheet">
-          <small>Java Finance · Exemplo</small><b>Saldo do mês</b>
-          <span>Disponível hoje <strong>R$ 2.400</strong></span>
-          <span>Contas previstas <strong>− R$ 650</strong></span>
-          <span>Saldo projetado <strong>R$ 1.750</strong></span>
-        </div>
+        <details class="implementation">
+          <summary>Como funciona por dentro</summary>
+          <ol>
+            <li><b>Agendamento</b>O lançamento previsto entra no cálculo da projeção.</li>
+            <li><b>Confirmação</b>A despesa passa de prevista para efetivada.</li>
+            <li><b>Saldo</b>A projeção continua em R$ 1.750 porque o aluguel já estava no cálculo.</li>
+          </ol>
+        </details>
+        <a class="source-link" href="https://github.com/PedroH135-ui/java-finance" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a>
       </div>
     </article>
-    <article aria-labelledby="comunia-title">
-      <div class="project-info" id="comunia">
+    <article id="comunia" aria-labelledby="comunia-title">
+      <div class="project-info">
         <small>02 / Atendimento e eventos · TCC</small>
         <h3 id="comunia-title">ComunIA</h3>
         <p>No meu TCC, desenvolvi um aplicativo para comunidades religiosas. Em vez de procurar mensagens antigas para saber se ainda há vagas, o membro consulta a agenda, faz a inscrição e tira dúvidas com um assistente.</p>
+      </div>
+      <div class="canvas community" role="group" aria-label="Simulação do ComunIA">
+        <div class="demo-head">
+          <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>ComunIA</b>
+          <span>Simulação</span>
+        </div>
+        <div class="event-scene" aria-hidden="true">
+          <svg viewBox="0 0 510 155" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="dusk" cx=".68" cy=".88" r=".78"><stop stop-color="#ffca9d"/><stop offset=".39" stop-color="#bc7ee8"/><stop offset=".75" stop-color="#704ec4"/><stop offset="1" stop-color="#343270"/></radialGradient>
+              <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#fff9d6"/><stop offset="1" stop-color="#ffb494"/></linearGradient>
+              <path id="pine" d="M0 0-4 11-2 10-8 21-4 20-11 32-2 31-2 37H2V31L11 32 4 20 8 21 2 10 4 11Z"/>
+              <g id="grove"><use href="#pine"/><use href="#pine" transform="translate(10 10) scale(.72)"/><use href="#pine" transform="translate(23 -7) scale(1.3)"/></g>
+            </defs>
+            <path fill="url(#dusk)" d="M0 0h510v155H0z"/>
+            <g fill="#ffeaff"><path d="M101 29q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6M250 17q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5M410 45q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+              <circle cx="30" cy="23" r="1.5"/><circle cx="180" cy="34" r="1.5"/><circle cx="274" cy="52" r="1.2"/><circle cx="450" cy="26" r="1.6"/></g>
+            <g class="event-sun"><circle cx="343" cy="82" r="54" fill="#fff4dd" opacity=".11"/><circle cx="343" cy="82" r="39" fill="url(#sunset)"/></g>
+            <path d="M0 75 68 42l58 34 58-14 66 26 47-12 61 23 78-43 74 23V155H0" fill="#604598" opacity=".7"/>
+            <path d="M0 62Q76 55 167 91T320 108Q372 94 439 74T510 74V155H0" fill="#493280"/>
+            <path d="M0 138Q147 72 261 114T510 113V155H0" fill="#372967"/>
+            <g fill="#211c49"><use href="#grove" transform="translate(2 42) scale(2)"/><use href="#grove" x="64" y="77"/><use href="#grove" x="105" y="90"/><use href="#grove" x="391" y="79"/><use href="#grove" transform="translate(443 36) scale(2.1)"/>
+              <path d="M0 86Q154 118 228 141Q398 117 510 71V155H0Z"/></g>
+            <path d="m224 140 27-45 30 40Z" fill="#ffcd88"/><path d="m251 95 37-2 29 36-36 6Z" fill="#e6877c"/><path d="m238 137 13-31 13 30Z" fill="#6a3564"/>
+          </svg>
+        </div>
+        <h4>Encontro de voluntários</h4>
+        <div class="event-time">Sábado · 16h às 18h</div>
+        <div class="occupancy"><b id="count">24 de 25 inscritos</b><span id="availability">1 vaga livre</span></div>
+        <div class="capacity" aria-hidden="true"></div>
+        <output>Você pode reservar a última vaga.</output>
+        <button class="try" type="button">Reservar última vaga</button>
+      </div>
+      <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Para evitar que duas pessoas ocupem a última vaga, usei uma transação no PostgreSQL. A API bloqueia o registro do evento e confere a lotação antes de aceitar a inscrição.</p>
         <div class="tags"><span>TypeScript</span><span>React Native Web</span><span>Node.js</span><span>PostgreSQL</span></div>
-        <div class="project-actions"><a class="source-link" href="https://github.com/PedroH135-ui/comunia" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a></div>
-      </div>
-      <div class="canvas community" aria-hidden="true">
-        <div class="sheet">
-          <small>ComunIA · Exemplo</small><b>Encontro de voluntários</b>
-          <span>Inscrições <strong>24 de 25</strong></span>
-          <div class="capacity"></div>
-          <span>Última vaga <i>Disponível</i></span>
-        </div>
+        <details class="implementation">
+          <summary>Como funciona por dentro</summary>
+          <ol>
+            <li><b>Inscrição</b>A API inicia uma transação no PostgreSQL.</li>
+            <li><b>Conferência</b>Com o registro do evento bloqueado, a API confere se ainda há vagas.</li>
+            <li><b>Confirmação</b>Depois da última inscrição, a próxima tentativa encontra o evento lotado.</li>
+          </ol>
+        </details>
+        <a class="source-link" href="https://github.com/PedroH135-ui/comunia" target="_blank" rel="noopener noreferrer">Ver código <span>↗</span></a>
       </div>
     </article>
-    <article aria-labelledby="grifa-title">
-      <div class="project-info" id="grifa">
+    <article id="grifa" aria-labelledby="grifa-title">
+      <div class="project-info">
         <small>03 / Planejamento de estudos</small>
         <h3 id="grifa-title">Grifa</h3>
         <p>Criei o Grifa para quem tem uma apostila ou um edital extenso e precisa decidir por onde começar. A plataforma extrai tópicos do material e propõe um plano de estudos com revisões.</p>
+      </div>
+      <div class="canvas study" role="group" aria-label="Simulação do Grifa">
+        <div class="demo-head">
+          <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 5 5 12-12-5-5ZM2 22h17M8 12l5 5"/></svg>Grifa</b>
+          <span>Simulação</span>
+        </div>
+        <svg class="book" viewBox="0 0 124 90" aria-hidden="true">
+          <g stroke="#342711" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M8 40q26-8 54 7 19-16 50-20l8 44q-32-2-54 13-26-11-60-4Z" fill="#f7bc36"/>
+            <path d="M14 31q30-7 46 9 18-17 46-20l8 45Q86 64 65 78 42 65 12 73Z" fill="#fffdf3"/>
+            <path d="m60 40 5 38M24 43q15-3 26 3m-26 6q15-3 27 3m-27 6q15-3 24 2m24-20q14-10 26-10M73 52q14-10 26-10M74 61q10-8 23-10M49 23 43 13m17 7 2-15m10 16 7-10" fill="none"/>
+            <path d="M87 27v25l6-7 6 3-3-26Z" fill="#ffbd25"/>
+          </g>
+        </svg>
+        <h4>Plano de estudos</h4>
+        <div class="study-time">Terça-feira · 16h</div>
+        <div class="topics">
+          <label><input type="checkbox" value="20" checked><span>Estruturas de dados</span><b>20 min</b></label>
+          <label><input type="checkbox" value="10" checked><span>Revisar arrays</span><b>10 min</b></label>
+          <label><input type="checkbox" value="15"><span>Consultas SQL</span><b>15 min</b></label>
+        </div>
+        <output>2 tópicos selecionados · 30 min</output>
+        <button class="try" type="button">Adicionar à agenda</button>
+      </div>
+      <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Separei a extração da aprovação. O estudante confere os trechos de origem e escolhe o que entra na agenda. O planejamento básico também funciona sem uma chave de IA.</p>
         <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Python</span><span>FastAPI</span><span>Prisma</span><span>PostgreSQL</span><span>Gemini</span><span>Groq</span></div>
-        <div class="project-actions"><button class="launch" data-project="study">Testar um plano <span>↗</span></button></div>
-      </div>
-      <div class="canvas study" aria-hidden="true">
-        <div class="sheet">
-          <small id="sessionPreview">Terça-feira · 30 min</small><b>Plano de estudos</b>
-          <span>○ &nbsp; Estruturas de dados</span><span>○ &nbsp; Revisar arrays</span>
-        </div>
+        <details class="implementation">
+          <summary>Como funciona por dentro</summary>
+          <ol>
+            <li><b>Leitura</b>A plataforma extrai os tópicos do material e mantém a referência ao trecho de origem.</li>
+            <li><b>Revisão</b>O estudante aprova os temas que quer estudar.</li>
+            <li><b>Agenda</b>Apenas os temas escolhidos entram no plano de estudos.</li>
+          </ol>
+        </details>
       </div>
     </article>
-    <article aria-labelledby="oficio-title">
-      <div class="project-info" id="oficio">
+    <article id="oficio" aria-labelledby="oficio-title">
+      <div class="project-info">
         <small>04 / Organização de candidaturas</small>
         <h3 id="oficio-title">Ofício</h3>
         <p>Desenvolvi um painel para acompanhar vagas de diferentes fontes, comparar requisitos e lembrar qual versão do currículo usei em cada candidatura.</p>
+      </div>
+      <div class="canvas jobs" role="group" aria-label="Simulação do Ofício">
+        <div class="demo-head">
+          <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 12v4"/></svg>Ofício</b>
+          <span>Simulação</span>
+        </div>
+        <div class="job-role">
+          <svg viewBox="0 0 136 116" aria-hidden="true">
+            <defs>
+              <linearGradient id="folderBack" x2=".7" y2="1"><stop stop-color="#67d8ff"/><stop offset="1" stop-color="#1551ce"/></linearGradient>
+              <linearGradient id="folderFront" x2=".4" y2="1"><stop stop-color="#b0fffa"/><stop offset="1" stop-color="#1ab1d1"/></linearGradient>
+            </defs>
+            <g transform="rotate(-6 68 58)">
+              <path d="M12 35Q12 28 19 28H48L60 39H116V98Q116 105 109 105H19Q12 105 12 98Z" fill="url(#folderBack)"/>
+              <g class="resume">
+                <rect x="32" y="14" width="71" height="84" rx="5" fill="#99cafa" transform="rotate(-5 67 56)"/>
+                <rect x="43" y="13" width="67" height="81" rx="5" fill="#f4faff" transform="rotate(12 76 54)"/>
+                <path d="m65 23 30 7m-32 2 24 5m-27 6 39 9m-41-1 27 6" stroke="#73a8ea" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <path d="M12 99 20 57Q21 51 27 51H60L71 44H124Q130 44 129 50L118 99Q117 105 109 105H19Q12 105 12 99Z" fill="url(#folderFront)" stroke="#bcfbff"/>
+              <path d="M33 88h24" stroke="#0b708a" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div><h4>Desenvolvimento web</h4><span>Currículo · Versão 02</span></div>
+        </div>
+        <ol class="job-track">
+          <li aria-current="step">Salva</li><li>Enviada</li><li>Entrevista</li>
+        </ol>
+        <output>Vaga salva para avaliar depois.</output>
+        <button class="try" type="button">Marcar como enviada</button>
+      </div>
+      <div class="project-details">
         <p class="choice"><strong>Decisão técnica</strong>Salvo cada edição do currículo como uma nova versão. A comparação de termos roda no navegador e só envio trechos à IA com autorização. Assim, posso revisar sugestões sem perder o texto original.</p>
         <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQL</span><span>SQLite</span><span>PostgreSQL</span><span>Groq</span></div>
-        <div class="project-actions"><button class="launch" data-project="jobs">Simular uma candidatura <span>↗</span></button></div>
-      </div>
-      <div class="canvas jobs" aria-hidden="true">
-        <div class="sheet">
-          <small>Painel de carreira</small><b>Minhas candidaturas</b>
-          <span>Desenvolvimento web <i id="jobPreview">Salva</i></span><span>Back-end Java <i>Entrevista</i></span>
-        </div>
+        <details class="implementation">
+          <summary>Como funciona por dentro</summary>
+          <ol>
+            <li><b>Edição</b>Cada alteração gera uma nova versão do currículo.</li>
+            <li><b>Comparação</b>O navegador compara os termos da vaga com o texto da versão escolhida.</li>
+            <li><b>Candidatura</b>O histórico indica qual versão foi usada em cada candidatura.</li>
+          </ol>
+        </details>
       </div>
     </article>
   </div>
@@ -508,26 +637,5 @@
   </div>
 </footer>
 </div>
-<dialog aria-labelledby="dialogTitle">
-  <div class="modal">
-    <button class="close" aria-label="Fechar">×</button>
-    <small>Simulação local · Dados fictícios</small>
-    <h2 id="dialogTitle"></h2>
-    <div id="study">
-      <p>Escolha os assuntos para montar sua sessão de estudo.</p>
-      <label><input type="checkbox" value="20" checked> Estruturas de dados <span>20 min</span></label>
-      <label><input type="checkbox" value="10" checked> Revisar arrays <span>10 min</span></label>
-      <label><input type="checkbox" value="15"> Consultas SQL <span>15 min</span></label>
-      <output></output>
-      <button class="next">Adicionar à agenda</button>
-    </div>
-    <div id="jobs">
-      <p>Acompanhe uma vaga desde a seleção até a entrevista.</p>
-      <div class="record">Desenvolvimento web <b>Salva</b></div>
-      <output></output>
-      <button class="next">Marcar como enviada</button>
-    </div>
-  </div>
-</dialog>
 </body>
 </html>

@@ -272,8 +272,7 @@ const header = get('header');
 const timeline = get('.timeline');
 const previousRole = get('.timeline article + article');
 const cards = all('.canvas');
-const sheets = cards.map(card => card.querySelector('.sheet'));
-const gallery = get('.projects');
+const illustrations = cards.map(card => card.querySelector('.chart-ink, .event-sun, .book, .resume'));
 const descriptions = all('.project-info');
 const projectLinks = all('.project-nav a');
 let currentProject = -1;
@@ -379,7 +378,7 @@ function measurePage() {
     start:header.offsetHeight, rail, distance, height:document.documentElement.scrollHeight,
     fold:{from, to:Math.max(from + 310 * unit, to), unit, mobile},
     chapters:descriptions.map(bounds),
-    panels:gallery.classList.contains('tracking') ? null : cards.map(bounds),
+    panels:cards.map(bounds),
     sections:sections.map(bounds)
   };
   configureFold();
@@ -401,27 +400,24 @@ function trackReading() {
     timeline.classList.toggle('reached', traveled >= .997);
     layout.traveled = traveled;
   }
-  // The descriptions stay in normal reading order. Only the illustration follows the reader.
   const line = y + start + space * .46;
   let selected = 0;
   layout.chapters.forEach((row,i) => { if (row.top <= line) selected = i; });
   if (selected !== currentProject) {
     projectLinks[currentProject]?.removeAttribute('aria-current');
-    cards[currentProject]?.classList.remove('current');
     currentProject = selected;
     projectLinks[selected].setAttribute('aria-current','location');
-    cards[selected].classList.add('current');
   }
-  panels?.forEach((rect, i) => {
-    const travel = Math.min(space * .55, rect.height * (widthQuery.matches ? 1.75 : 1.1));
+  // Move only the artwork. Interactive controls stay in the document flow.
+  panels.forEach((rect, i) => {
+    const travel = Math.min(space * .55, rect.height * .75);
     const reveal = still ? 1 : smooth((bottom - rect.top) / travel);
-    if (reveal !== rect.reveal) {
-      const t = 1 - reveal;
-      const tilt = cards[i].classList.contains('jobs') ? 9 : -9;
-      sheets[i].style.transform = t === 0 ? '' :
-        `translate3d(0,${48*t}%,0) rotate(${tilt*t}deg) scale(${1-.14*t})`;
-      rect.reveal = reveal;
-    }
+    if (rect.reveal === reveal) return;
+    const t = 1 - reveal;
+    illustrations[i].style.transform = !t ? '' : i === 0
+      ? 'scaleX(' + (.3 + .7 * reveal) + ')'
+      : 'translateY(' + (t * 36) + 'px) rotate(' + (t * -6) + 'deg)';
+    rect.reveal = reveal;
   });
   const focus = y + start + Math.min(140,space * .2);
   const percent = clamp(y / Math.max(1,layout.height - innerHeight));
@@ -474,105 +470,67 @@ function introduceStack() {
 }
 introduceStack();
 
-// Standalone samples: no external services or personal data.
-const dialog = get('dialog');
-let origin;
-let updatedPreview;
-function positionDialog() {
-  if (!origin || reduced.matches) return;
-  const sheet = origin.closest('article').querySelector('.sheet');
-  const rect = sheet.getBoundingClientRect();
-  const target = rect.bottom > header.offsetHeight && rect.top < innerHeight
-    ? rect : origin.getBoundingClientRect();
-  const x = target.left + target.width / 2 - innerWidth / 2;
-  const y = target.top + target.height / 2 - innerHeight / 2;
-  const small = innerWidth <= 840;
-  const bound = small ? innerHeight * .2 : innerHeight * .38;
-  const angle = origin.dataset.project === 'study' ? -5 : 4;
-  const scale = clamp(target.width / Math.min(innerWidth * .94, 535));
-  dialog.style.setProperty('--origin',
-    'translate(' + x + 'px,' + Math.min(bound, Math.max(-bound, y)) +
-    'px) rotate(' + angle + 'deg) scale(' + Math.max(.5, Math.min(.82,scale)) + ')');
-}
-const topics = all('#study input');
-const schedule = get('#study button');
+// Local, reversible examples. Only the current tab holds the simulated state.
+const finance = get('.finance');
+const community = get('.community');
+get('.finance .try').onclick = event => {
+  const paid = finance.classList.toggle('done');
+  get('#balance').textContent = paid ? 'R$ 1.750' : 'R$ 2.400';
+  get('#bill-state').textContent = paid ? 'Pago' : 'Agendado';
+  get('.finance output').textContent = paid
+    ? 'Aluguel pago. A projeção continua em R$ 1.750.'
+    : 'O aluguel já entra na projeção do mês.';
+  event.currentTarget.textContent = paid ? 'Desfazer pagamento' : 'Confirmar pagamento';
+  confirmValue(get('#balance'), paid ? -1 : 1);
+};
+get('.community .try').onclick = event => {
+  const booked = community.classList.toggle('done');
+  get('#count').textContent = booked ? '25 de 25 inscritos' : '24 de 25 inscritos';
+  get('#availability').textContent = booked ? 'Lotado' : '1 vaga livre';
+  get('.community output').textContent = booked
+    ? 'Reserva confirmada. Inscrições encerradas.'
+    : 'Você pode reservar a última vaga.';
+  event.currentTarget.textContent = booked ? 'Cancelar reserva' : 'Reservar última vaga';
+  confirmValue(get('#count'), booked ? 1 : -1);
+};
+
+const topics = all('.topics input');
+const schedule = get('.study .try');
+const session = get('.study output');
 let saved = false;
 function plan() {
   const selection = topics.filter(topic => topic.checked);
   const minutes = selection.reduce((total, topic) => total + Number(topic.value), 0);
-  if (saved) {
-    get('#sessionPreview').textContent = 'Terça-feira · ' + minutes + ' min';
-    const rows = selection.map(topic => {
-      const row = document.createElement('span');
-      row.textContent = '○  ' + topic.nextSibling.textContent.trim();
-      return row;
-    });
-    all('.study .sheet > span').forEach(row => row.remove());
-    get('.study .sheet').append(...rows);
-  }
-  schedule.disabled = selection.length === 0;
+  schedule.disabled = !minutes;
   schedule.textContent = saved ? 'Editar sessão' : 'Adicionar à agenda';
   topics.forEach(topic => topic.disabled = saved);
-  get('#study output').textContent = minutes
-    ? (saved ? 'Agendado para terça-feira às 16h · ' : 'Duração da sessão · ') + minutes + ' min'
-    : 'Escolha pelo menos um assunto.';
+  const count = selection.length === 1 ? '1 tópico selecionado' : selection.length + ' tópicos selecionados';
+  session.textContent = !minutes ? 'Escolha pelo menos um assunto.' :
+    (saved ? 'Agendado para terça às 16h' : count) + ' · ' + minutes + ' min';
 }
-topics.forEach(topic => topic.onchange = () => {
-  plan();
-  confirmValue(get('#study output'));
-});
+topics.forEach(topic => topic.onchange = plan);
 schedule.onclick = () => {
-  saved = !saved;
+  saved = get('.study').classList.toggle('done');
   plan();
-  if (saved) {
-    updatedPreview = get('#sessionPreview');
-    topics.filter(topic => topic.checked).forEach((topic, i) => {
-      play(topic.closest('label'), [{transform:'translateX(0)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}], 280, {delay:i*55});
-    });
-  }
-  confirmValue(get('#study output'), saved ? 1 : -1);
+  confirmValue(session, saved ? 1 : -1);
 };
-const jobSteps = [
-  ['Salva','A vaga está na sua lista para avaliação.','Marcar como enviada'],
-  ['Enviada','Candidatura registrada. O próximo passo é acompanhar o retorno.','Agendar entrevista'],
-  ['Entrevista','Conversa marcada para quinta-feira às 14h.','Recomeçar']
-];
-let job = 0;
-function jobStatus() {
-  const [title, note, action] = jobSteps[job];
-  get('#jobs b').textContent = title;
-  get('#jobPreview').textContent = title;
-  get('#jobs output').textContent = note;
-  get('#jobs button').textContent = action;
-}
-get('#jobs button').onclick = () => {
-  job = (job + 1) % jobSteps.length;
-  jobStatus();
-  updatedPreview = get('#jobPreview');
+plan();
 
-  confirmValue(get('#jobs b'), job ? 1 : -1);
+const jobSteps = [
+  ['Vaga salva para avaliar depois.', 'Marcar como enviada'],
+  ['Candidatura enviada com o currículo 02.', 'Agendar entrevista'],
+  ['Entrevista marcada para quinta às 14h.', 'Recomeçar']
+];
+const stages = all('.job-track li');
+let job = 0;
+get('.jobs .try').onclick = event => {
+  stages[job].removeAttribute('aria-current');
+  job = (job + 1) % jobSteps.length;
+  stages[job].setAttribute('aria-current','step');
+  get('.jobs output').textContent = jobSteps[job][0];
+  event.currentTarget.textContent = jobSteps[job][1];
+  confirmValue(get('.jobs output'), job ? 1 : -1);
 };
-all('.launch').forEach(button => {
-  button.onclick = () => {
-    const study = button.dataset.project === 'study';
-    get('#study').hidden = !study;
-    get('#jobs').hidden = study;
-    get('#dialogTitle').textContent = study ? 'Plano de estudos' : 'Minha candidatura';
-    plan();
-    jobStatus();
-    origin = button;
-    updatedPreview = null;
-    positionDialog();
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  };
-});
-get('.close').onclick = () => dialog.close();
-dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-dialog.addEventListener('close', () => {
-  if (!updatedPreview || dialog.open) return;
-  play(updatedPreview, [{ color:'#ffffff', textShadow:'0 0 12px #81baff' },{ textShadow:'none' }], 440, {delay:180});
-});
 
 const copyMail = get('.copy-mail');
 const email = get('.mail span');
@@ -669,7 +627,6 @@ function rebuild() {
   rebuildFrame = 0;
   scenes?.revert();
   scenes = null;
-  gallery.classList.remove('tracking');
   meter.textContent = totalHours;
   get('.hour-track').style.removeProperty('--filled');
   const top = header.offsetHeight;
@@ -677,10 +634,6 @@ function rebuild() {
   if (!reduced.matches && space > 390 && window.gsap && window.ScrollTrigger) {
     scenes = gsap.context(()=>{
       createSectionEntrances();
-      if (!widthQuery.matches && space > 460) {
-        gallery.classList.add('tracking');
-        sheets.forEach(sheet => sheet.style.removeProperty('transform'));
-      }
       createSkills(widthQuery.matches);
       createFlight();
     });
@@ -734,7 +687,7 @@ if (window.gsap && window.ScrollTrigger) {
       ScrollTrigger.refresh();
     },340);
   }
-  all('.tech details').forEach(detail=>detail.addEventListener('toggle',()=>{
+  all('.tech details, .implementation').forEach(detail=>detail.addEventListener('toggle',()=>{
     addEventListener('scroll',refreshAfterReading,{passive:true});
     refreshAfterReading();
   }));
